@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel | FlareAds</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  [hidden]{display:none!important}
+  .links-login{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:18px 0 0!important}
+  .links-login button{background:none;border:0;color:var(--azul);font-weight:700;font-size:.9rem;padding:4px 0}
+  body{background:var(--nevoa)}
+  .adm-topo{background:var(--abismo);color:#fff}
+  .adm-topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+  .adm-topo img{height:26px;width:auto}
+  .adm-topo .usuario{display:flex;align-items:center;gap:16px;font-size:.92rem;color:rgba(255,255,255,.7)}
+  .adm-topo button{background:none;border:1px solid var(--linha);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+  .abas{display:flex;gap:6px;margin:34px 0 26px;border-bottom:1px solid var(--linha-escura)}
+  .abas button{background:none;border:0;padding:12px 18px;font-weight:600;color:var(--cinza);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .abas button[aria-selected="true"]{color:var(--tinta);border-color:var(--azul)}
+  .painel{display:none;padding-bottom:80px}
+  .painel.ativo{display:block}
+  .caixa{background:#fff;border:1px solid var(--linha-escura);border-radius:var(--raio-m)}
+  .resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .resumo div{background:#fff;border:1px solid var(--linha-escura);border-radius:var(--raio-m);padding:18px 20px}
+  .resumo strong{display:block;font-family:var(--titulo);font-size:2rem;line-height:1;color:var(--azul)}
+  .resumo span{font-size:.88rem;color:var(--cinza)}
+  .filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+  .filtros input,.filtros select{border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:11px 13px;background:#fff;min-width:200px}
+  .filtros input{min-width:min(340px,100%)}
+  .filtros .dir{margin-left:auto;display:flex;gap:10px}
+  .btn-p{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:0;font-weight:700;cursor:pointer;background:var(--abismo);color:#fff;text-decoration:none;font-size:.92rem}
+  .btn-p.claro{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #D5DDEB}
+  .btn-p.lima{background:var(--lima);color:var(--abismo)}
+  .tabela{width:100%;border-collapse:collapse;font-size:.94rem}
+  .tabela th{text-align:left;font-weight:600;color:var(--cinza);font-size:.85rem;padding:14px 16px;border-bottom:1px solid var(--linha-escura);white-space:nowrap}
+  .tabela td{padding:14px 16px;border-bottom:1px solid var(--linha-escura);vertical-align:top}
+  .tabela tr:last-child td{border-bottom:0}
+  .tabela td > strong{display:block}
+  .tabela td small{display:block;color:var(--cinza);font-size:.84rem}
+  .tabela select{border:1.5px solid #D5DDEB;border-radius:8px;padding:7px 9px;background:#fff;font-size:.88rem}
+  .tabela .zap-mini{display:inline-flex;align-items:center;gap:6px;color:#128C4A;font-weight:600;text-decoration:none;white-space:nowrap}
+  .tabela textarea{width:100%;min-width:180px;border:1.5px solid #D5DDEB;border-radius:8px;padding:7px 9px;font:inherit;font-size:.86rem;resize:vertical;min-height:38px}
+  .rolagem{overflow-x:auto}
+  .vazio{padding:60px 20px;text-align:center;color:var(--cinza)}
+  .vazio strong{display:block;color:var(--tinta);font-size:1.1rem;margin-bottom:6px}
+  .etiqueta{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:#E6EEF9;color:var(--azul);margin-top:4px}
+  .config{max-width:760px;padding:34px}
+  .config h2{font-size:1.7rem;max-width:none;margin-bottom:6px}
+  .config > p{color:var(--cinza);margin-bottom:28px}
+  .config .campo small{color:var(--cinza);font-size:.86rem}
+  .config textarea{width:100%;border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;min-height:130px}
+  .config fieldset{border:0;border-top:1px solid var(--linha-escura);padding-top:22px;margin-top:10px}
+  .config legend{font-weight:700;font-size:1.05rem;padding-right:12px}
+  .aviso{padding:12px 16px;border-radius:var(--raio-p);font-size:.92rem;margin-top:16px;display:none}
+  .aviso.ok{display:block;background:#E8F6EC;color:#11603A}
+  .aviso.erro{display:block;background:#FDECEA;color:#912018}
+  .login{min-height:100vh;display:grid;place-items:center;background:var(--abismo);padding:20px}
+  .login form{width:min(420px,100%);background:#fff;border-radius:var(--raio-g);padding:38px}
+  .login img{height:50px;margin-bottom:28px;background:var(--abismo);padding:12px 16px;border-radius:12px;box-sizing:border-box;width:auto}
+  .login h1{font-size:1.8rem;margin-bottom:6px}
+  .login p{color:var(--cinza);margin-bottom:24px;font-size:.96rem}
+  .login .btn{width:100%;margin-top:6px}
+  .sem-config{max-width:640px;margin:80px auto;padding:34px}
+  .sem-config code{background:var(--nevoa);padding:2px 6px;border-radius:5px}
+  @media (max-width:760px){.resumo{grid-template-columns:repeat(2,1fr)}.filtros .dir{margin-left:0}}
+</style>
+</head>
+<body>
+
+<div id="tela-sem-config" class="caixa sem-config" hidden>
+  <h2 style="font-size:1.6rem;max-width:none">Falta conectar o banco de dados</h2>
+  <p style="margin-top:12px;color:var(--cinza)">Preencha <code>supabaseUrl</code> e <code>supabaseKey</code> no arquivo <code>config.js</code> com os dados do projeto Supabase. Depois recarregue esta página.</p>
+</div>
+
+<div id="tela-login" class="login" hidden>
+  <form id="form-login" novalidate data-modo="entrar">
+    <img src="assets/logo-flareads.png" alt="FlareAds" width="148" height="30">
+    <h1 data-t-titulo>Entrar no painel</h1>
+    <p data-t-sub>Acesso exclusivo da equipe FlareAds.</p>
+    <div class="campo" data-c-email><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username" required></div>
+    <div class="campo" data-c-senha><label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" minlength="8" required></div>
+    <button class="btn btn-escuro" type="submit" data-t-botao style="width:100%;margin-top:6px">Entrar</button>
+    <div class="aviso" id="login-aviso" role="alert"></div>
+    <p class="links-login">
+      <button type="button" data-ir="criar">Primeiro acesso? Criar senha</button>
+      <button type="button" data-ir="esqueci">Esqueci minha senha</button>
+      <button type="button" data-ir="entrar" hidden>Voltar para o login</button>
+    </p>
+  </form>
+</div>
+
+<div id="tela-painel" hidden>
+  <header class="adm-topo"><div class="wrap">
+    <img src="assets/logo-flareads.png" alt="FlareAds">
+    <div class="usuario"><span id="usuario-email"></span><button type="button" id="sair">Sair</button></div>
+  </div></header>
+
+  <main class="wrap">
+    <div class="abas" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="p-contatos" id="t-contatos">Contatos</button>
+      <button role="tab" aria-selected="false" aria-controls="p-config" id="t-config">Pixels e tags</button>
+    </div>
+
+    <section class="painel ativo" id="p-contatos" role="tabpanel" aria-labelledby="t-contatos">
+      <div class="resumo">
+        <div><strong id="r-total">0</strong><span>contatos no total</span></div>
+        <div><strong id="r-7d">0</strong><span>nos últimos 7 dias</span></div>
+        <div><strong id="r-novos">0</strong><span>ainda sem atendimento</span></div>
+        <div><strong id="r-fechados">0</strong><span>fechados</span></div>
+      </div>
+      <div class="filtros">
+        <input type="search" id="busca" placeholder="Buscar por nome, empresa ou WhatsApp" aria-label="Buscar contatos">
+        <select id="filtro-status" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
+        <div class="dir">
+          <button class="btn-p claro" type="button" id="atualizar">Atualizar</button>
+          <button class="btn-p" type="button" id="exportar">Exportar planilha (CSV)</button>
+        </div>
+      </div>
+      <div class="caixa rolagem">
+        <table class="tabela">
+          <thead><tr><th>Data</th><th>Contato</th><th>Empresa</th><th>Faturamento</th><th>Origem</th><th>Status</th><th>Observações</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+        <div class="vazio" id="vazio" hidden><strong>Nenhum contato por aqui ainda.</strong>Quando alguém preencher o formulário do site, ele aparece nesta lista.</div>
+      </div>
+    </section>
+
+    <section class="painel" id="p-config" role="tabpanel" aria-labelledby="t-config">
+      <form class="caixa config" id="form-config">
+        <h2>Pixels e tags</h2>
+        <p>Cole os IDs abaixo e salve. O site passa a carregar as ferramentas na hora, e o envio do formulário dispara o evento de lead em cada uma.</p>
+        <div class="campo"><label for="c-pixel">ID do Pixel da Meta</label><input id="c-pixel" name="meta_pixel_id" inputmode="numeric" placeholder="Ex.: 123456789012345"><small>Gerenciador de Eventos da Meta. O site envia PageView, Lead (formulário) e Contact (botão do WhatsApp).</small></div>
+        <div class="campo"><label for="c-ga4">ID do Google Analytics 4</label><input id="c-ga4" name="ga4_id" placeholder="Ex.: G-ABC123XYZ"><small>Envia o evento generate_lead quando alguém preenche o formulário.</small></div>
+        <div class="campo"><label for="c-gtm">ID do Google Tag Manager</label><input id="c-gtm" name="gtm_id" placeholder="Ex.: GTM-ABC1234"><small>O site envia os eventos lead_enviado e clique_whatsapp para o dataLayer.</small></div>
+        <fieldset>
+          <legend>Conversão do Google Ads</legend>
+          <div class="campo-duplo">
+            <div class="campo"><label for="c-ads">ID da conta</label><input id="c-ads" name="google_ads_id" placeholder="Ex.: AW-123456789"></div>
+            <div class="campo"><label for="c-ads-label">Rótulo da conversão</label><input id="c-ads-label" name="google_ads_label" placeholder="Ex.: AbC-D_efG-h12_34-567"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Outros códigos</legend>
+          <div class="campo"><label for="c-head">Código extra no &lt;head&gt;</label><textarea id="c-head" name="head_code" spellcheck="false" placeholder="<!-- Ex.: pixel do TikTok, verificação de domínio, Hotjar -->"></textarea><small>Cole aqui só códigos de ferramentas que você confia. Eles rodam em todas as visitas do site.</small></div>
+        </fieldset>
+        <button class="btn-p lima" type="submit" style="padding:15px 26px;margin-top:6px">Salvar pixels e tags</button>
+        <div class="aviso" id="config-aviso" role="status"></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.FLARE_CONFIG || {};
+  var STATUS = ["Novo", "Em contato", "Reunião agendada", "Proposta enviada", "Fechado", "Perdido"];
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function mostra(id) { ["#tela-sem-config", "#tela-login", "#tela-painel"].forEach(function (t) { $(t).hidden = t !== id; }); }
+  function aviso(el, tipo, msg) { el.className = "aviso " + tipo; el.textContent = msg; }
+
+  if (!CFG.supabaseUrl || !CFG.supabaseKey) { mostra("#tela-sem-config"); return; }
+  var sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+  var leads = [];
+
+  /* ---------- Login, primeiro acesso e recuperação de senha ---------- */
+  var formL = $("#form-login"), avisoL = $("#login-aviso");
+  var textos = {
+    entrar:  ["Entrar no painel", "Acesso exclusivo da equipe FlareAds.", "Entrar", "current-password"],
+    criar:   ["Criar sua senha", "Use o e-mail autorizado da FlareAds. Você vai receber um e-mail para confirmar.", "Criar senha", "new-password"],
+    esqueci: ["Recuperar senha", "Enviamos um link para o seu e-mail para você criar uma senha nova.", "Enviar link", ""],
+    nova:    ["Nova senha", "Digite a nova senha com pelo menos 8 caracteres.", "Salvar nova senha", "new-password"]
+  };
+  function modo(m) {
+    formL.setAttribute("data-modo", m);
+    $("[data-t-titulo]").textContent = textos[m][0];
+    $("[data-t-sub]").textContent = textos[m][1];
+    $("[data-t-botao]").textContent = textos[m][2];
+    $("[data-c-email]").hidden = m === "nova";
+    $("[data-c-senha]").hidden = m === "esqueci";
+    $("#l-senha").autocomplete = textos[m][3] || "off";
+    document.querySelectorAll("[data-ir]").forEach(function (b) {
+      var alvo = b.getAttribute("data-ir");
+      b.hidden = m === "nova" || (m === "entrar" ? alvo === "entrar" : alvo !== "entrar");
+    });
+    avisoL.className = "aviso";
+  }
+  document.querySelectorAll("[data-ir]").forEach(function (b) { b.addEventListener("click", function () { modo(b.getAttribute("data-ir")); }); });
+  var urlPainel = location.origin + location.pathname;
+
+  formL.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var m = formL.getAttribute("data-modo");
+    var email = $("#l-email").value.trim().toLowerCase(), senha = $("#l-senha").value;
+    if (m !== "nova" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { aviso(avisoL, "erro", "Digite um e-mail válido."); return; }
+    if (m !== "esqueci" && senha.length < 8) { aviso(avisoL, "erro", "A senha precisa ter pelo menos 8 caracteres."); return; }
+    var r;
+    if (m === "entrar") {
+      r = await sb.auth.signInWithPassword({ email: email, password: senha });
+      if (r.error) { aviso(avisoL, "erro", /confirm/i.test(r.error.message) ? "Confirme seu e-mail pelo link que enviamos antes de entrar." : "E-mail ou senha incorretos. Confira os dados e tente de novo."); return; }
+      entra(r.data.session);
+    } else if (m === "criar") {
+      r = await sb.auth.signUp({ email: email, password: senha, options: { emailRedirectTo: urlPainel } });
+      if (r.error) { aviso(avisoL, "erro", "Não foi possível criar o acesso: " + r.error.message); return; }
+      if (r.data.session) { entra(r.data.session); return; }
+      aviso(avisoL, "ok", "Pronto. Abra o e-mail que enviamos para " + email + ", clique no link de confirmação e depois entre aqui com a sua senha.");
+    } else if (m === "esqueci") {
+      r = await sb.auth.resetPasswordForEmail(email, { redirectTo: urlPainel });
+      if (r.error) { aviso(avisoL, "erro", "Não foi possível enviar o link: " + r.error.message); return; }
+      aviso(avisoL, "ok", "Se esse e-mail tiver acesso, o link para criar uma senha nova chega em alguns minutos.");
+    } else if (m === "nova") {
+      r = await sb.auth.updateUser({ password: senha });
+      if (r.error) { aviso(avisoL, "erro", "Não foi possível salvar a senha: " + r.error.message); return; }
+      var s = await sb.auth.getSession();
+      if (s.data.session) entra(s.data.session);
+    }
+  });
+  $("#sair").addEventListener("click", async function () { await sb.auth.signOut(); modo("entrar"); mostra("#tela-login"); });
+
+  var emRecuperacao = /type=recovery/.test(location.hash);
+  sb.auth.onAuthStateChange(function (ev) {
+    if (ev === "PASSWORD_RECOVERY") { emRecuperacao = true; mostra("#tela-login"); modo("nova"); }
+  });
+  sb.auth.getSession().then(function (r) {
+    if (emRecuperacao) { mostra("#tela-login"); modo("nova"); return; }
+    r.data.session ? entra(r.data.session) : mostra("#tela-login");
+  });
+
+  async function entra(sessao) {
+    var adm = await sb.rpc("is_admin");
+    if (adm.error || adm.data !== true) {
+      await sb.auth.signOut();
+      mostra("#tela-login"); modo("entrar");
+      aviso(avisoL, "erro", "Este e-mail não tem acesso ao painel. Use o e-mail autorizado da FlareAds.");
+      return;
+    }
+    if (location.hash) history.replaceState(null, "", location.pathname);
+    $("#usuario-email").textContent = sessao.user.email;
+    mostra("#tela-painel");
+    carregaLeads();
+    carregaConfig();
+  }
+
+  /* ---------- Abas ---------- */
+  [["#t-contatos", "#p-contatos"], ["#t-config", "#p-config"]].forEach(function (par, i, todos) {
+    $(par[0]).addEventListener("click", function () {
+      todos.forEach(function (o) { $(o[0]).setAttribute("aria-selected", "false"); $(o[1]).classList.remove("ativo"); });
+      $(par[0]).setAttribute("aria-selected", "true"); $(par[1]).classList.add("ativo");
+    });
+  });
+
+  /* ---------- Contatos ---------- */
+  STATUS.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; $("#filtro-status").appendChild(o); });
+
+  async function carregaLeads() {
+    var r = await sb.from("leads").select("*").order("created_at", { ascending: false }).limit(2000);
+    if (r.error) { $("#lista").innerHTML = '<tr><td colspan="7">Não foi possível carregar os contatos: ' + esc(r.error.message) + "</td></tr>"; return; }
+    leads = r.data || [];
+    resumo(); desenha();
+  }
+
+  function resumo() {
+    var semana = Date.now() - 7 * 864e5;
+    $("#r-total").textContent = leads.length;
+    $("#r-7d").textContent = leads.filter(function (l) { return new Date(l.created_at).getTime() > semana; }).length;
+    $("#r-novos").textContent = leads.filter(function (l) { return l.status === "Novo"; }).length;
+    $("#r-fechados").textContent = leads.filter(function (l) { return l.status === "Fechado"; }).length;
+  }
+
+  function filtrados() {
+    var q = $("#busca").value.trim().toLowerCase(), st = $("#filtro-status").value;
+    return leads.filter(function (l) {
+      if (st && l.status !== st) return false;
+      if (!q) return true;
+      return [l.nome, l.empresa, l.whatsapp, l.segmento].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function origem(l) {
+    if (l.utm_source) return esc(l.utm_source) + (l.utm_campaign ? "<small>" + esc(l.utm_campaign) + "</small>" : "");
+    if (l.gclid) return "Google Ads";
+    if (l.fbclid) return "Meta (Facebook/Instagram)";
+    if (l.referrer) { try { return esc(new URL(l.referrer).hostname.replace("www.", "")); } catch (e) {} }
+    return "Acesso direto";
+  }
+
+  function desenha() {
+    var lista = filtrados();
+    $("#vazio").hidden = lista.length > 0;
+    if (!lista.length && leads.length) { $("#vazio").innerHTML = "<strong>Nenhum contato encontrado.</strong>Mude a busca ou o filtro de status."; }
+    $("#lista").innerHTML = lista.map(function (l) {
+      var d = new Date(l.created_at);
+      var tel = (l.whatsapp || "").replace(/\D/g, "");
+      if (tel.length <= 11) tel = "55" + tel;
+      var opts = STATUS.map(function (s) { return "<option" + (s === l.status ? " selected" : "") + ">" + s + "</option>"; }).join("");
+      return "<tr data-id='" + l.id + "'>" +
+        "<td>" + d.toLocaleDateString("pt-BR") + "<small>" + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "</small></td>" +
+        "<td><strong>" + esc(l.nome) + "</strong><a class='zap-mini' href='https://wa.me/" + tel + "' target='_blank' rel='noopener'>" + esc(l.whatsapp) + "</a></td>" +
+        "<td>" + esc(l.empresa) + "<small>" + esc(l.segmento) + "</small><span class='etiqueta'>" + esc(l.trafego) + "</span></td>" +
+        "<td>" + esc(l.faturamento) + "</td>" +
+        "<td>" + origem(l) + "</td>" +
+        "<td><select data-campo='status' aria-label='Status de " + esc(l.nome) + "'>" + opts + "</select></td>" +
+        "<td><textarea data-campo='observacoes' rows='1' aria-label='Observações sobre " + esc(l.nome) + "' placeholder='Anotar...'>" + esc(l.observacoes) + "</textarea></td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  $("#lista").addEventListener("change", async function (e) {
+    var campo = e.target.getAttribute("data-campo");
+    if (!campo) return;
+    var id = e.target.closest("tr").getAttribute("data-id");
+    var dados = {}; dados[campo] = e.target.value;
+    var r = await sb.from("leads").update(dados).eq("id", id);
+    if (r.error) { alertaLinha(e.target, false); return; }
+    leads.forEach(function (l) { if (l.id === id) l[campo] = e.target.value; });
+    resumo(); alertaLinha(e.target, true);
+  });
+  function alertaLinha(el, ok) { el.style.borderColor = ok ? "#2E9E5B" : "#B42318"; setTimeout(function () { el.style.borderColor = ""; }, 1400); }
+
+  $("#busca").addEventListener("input", desenha);
+  $("#filtro-status").addEventListener("change", desenha);
+  $("#atualizar").addEventListener("click", carregaLeads);
+
+  $("#exportar").addEventListener("click", function () {
+    var cols = ["created_at", "nome", "whatsapp", "empresa", "segmento", "faturamento", "trafego", "status", "observacoes", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "pagina"];
+    var linhas = [cols.join(";")].concat(filtrados().map(function (l) {
+      return cols.map(function (c) { var v = l[c] == null ? "" : String(l[c]); if (c === "created_at") v = new Date(v).toLocaleString("pt-BR"); return '"' + v.replace(/"/g, '""') + '"'; }).join(";");
+    }));
+    var blob = new Blob(["﻿" + linhas.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "contatos-flareads-" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.click();
+  });
+
+  /* ---------- Pixels e tags ---------- */
+  var formC = $("#form-config");
+  async function carregaConfig() {
+    var r = await sb.from("site_settings").select("*").eq("id", 1).maybeSingle();
+    if (r.data) Array.prototype.forEach.call(formC.elements, function (el) { if (el.name) el.value = r.data[el.name] || ""; });
+  }
+  var formatos = {
+    meta_pixel_id: [/^\d{6,20}$/, "O ID do Pixel da Meta tem só números (ex.: 123456789012345)."],
+    ga4_id: [/^G-[A-Z0-9]+$/i, "O ID do Google Analytics começa com G- (ex.: G-ABC123XYZ)."],
+    gtm_id: [/^GTM-[A-Z0-9]+$/i, "O ID do Tag Manager começa com GTM- (ex.: GTM-ABC1234)."],
+    google_ads_id: [/^AW-\d+$/i, "O ID do Google Ads começa com AW- seguido de números."]
+  };
+  formC.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var a = $("#config-aviso"), dados = { updated_at: new Date().toISOString() };
+    for (var i = 0; i < formC.elements.length; i++) {
+      var el = formC.elements[i]; if (!el.name) continue;
+      var v = el.value.trim();
+      if (v && formatos[el.name] && !formatos[el.name][0].test(v)) { aviso(a, "erro", formatos[el.name][1]); el.focus(); return; }
+      dados[el.name] = v || null;
+    }
+    var r = await sb.from("site_settings").update(dados).eq("id", 1);
+    if (r.error) aviso(a, "erro", "Não foi possível salvar: " + r.error.message);
+    else aviso(a, "ok", "Pixels e tags salvos. Eles já valem para as próximas visitas do site.");
+  });
+})();
+</script>
+</body>
+</html>
