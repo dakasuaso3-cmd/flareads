@@ -83,6 +83,39 @@
       .catch(function () {});
   }
 
+  /* Registro de visita (alimenta o contador do painel) */
+  function visitanteId() {
+    var id = null;
+    try { id = localStorage.getItem("flare_vid"); } catch (e) {}
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
+      try { localStorage.setItem("flare_vid", id); } catch (e) {}
+    }
+    return id;
+  }
+  function origemVisita() {
+    if (le("flare_utm_source")) return le("flare_utm_source").slice(0, 120);
+    if (le("flare_gclid")) return "Google Ads";
+    if (le("flare_fbclid")) return "Meta Ads";
+    var ref = le("flare_referrer");
+    if (ref) { try { var h = new URL(ref).hostname.replace(/^www\./, ""); if (h !== location.hostname) return h.slice(0, 120); } catch (e) {} }
+    return "";
+  }
+  if (temBanco && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) {
+    var larg = window.innerWidth;
+    fetch(CFG.supabaseUrl + "/rest/v1/page_views", {
+      method: "POST", keepalive: true,
+      headers: { apikey: CFG.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({
+        visitante: visitanteId(),
+        pagina: location.pathname.slice(0, 300),
+        origem: origemVisita(),
+        campanha: (le("flare_utm_campaign") || "").slice(0, 300) || null,
+        dispositivo: larg < 768 ? "celular" : (larg < 1100 && "ontouchstart" in window ? "tablet" : "computador")
+      })
+    }).catch(function () {});
+  }
+
   function evento(nome, dados) {
     dados = dados || {};
     window.dataLayer = window.dataLayer || [];

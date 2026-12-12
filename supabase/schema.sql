@@ -85,3 +85,15 @@ grant select, update, delete on public.leads to authenticated;
 grant select on public.site_settings to anon, authenticated;
 grant update on public.site_settings to authenticated;
 grant select on public.admins to authenticated;
+
+-- Visitas do site (contador do painel)
+create table if not exists public.page_views (
+  id          bigint generated always as identity primary key,
+  created_at  timestamptz not null default now(),
+  visitante   text not null check (char_length(visitante) between 8 and 64),
+  pagina      text check (char_length(pagina) <= 300),
+  origem      text check (char_length(origem) <= 120),
+  campanha    text check (char_length(campanha) <= 300),
+  dispositivo text check (dispositivo in ('celular','computador','tablet'))
+);
+-- (políticas e a função painel_resumo estão na migração "visitas_do_site" do projeto)

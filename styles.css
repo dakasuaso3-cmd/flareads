@@ -114,17 +114,8 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
   .hero-foto{max-width:520px;margin-inline:auto;width:100%}
 }
 
-/* ---------- Faixa de segmentos (marquee) ---------- */
-.faixa-seg{background:var(--lima);color:var(--abismo);overflow:hidden;border-block:1px solid rgba(3,23,61,.15)}
-.faixa-seg .trilho{display:flex;width:max-content;animation:desliza 38s linear infinite}
-.faixa-seg:hover .trilho{animation-play-state:paused}
-.faixa-seg ul{list-style:none;display:flex;align-items:center}
-.faixa-seg li{display:flex;align-items:center;gap:22px;padding:18px 0 18px 22px;font-family:var(--titulo);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap}
-.faixa-seg li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--abismo);opacity:.5}
-@keyframes desliza{to{transform:translateX(-50%)}}
-
 /* ---------- Números ---------- */
-.numeros{background:var(--abismo);color:var(--branco)}
+.numeros{background:var(--abismo);color:var(--branco);border-top:1px solid var(--linha)}
 .numeros .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .numero{padding:44px 28px;border-left:1px solid var(--linha)}
 .numero:first-child{border-left:0;padding-left:0}
