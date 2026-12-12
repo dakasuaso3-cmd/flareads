@@ -33,6 +33,21 @@
   if (!le("flare_landing")) guarda("flare_landing", location.href);
   if (!le("flare_referrer")) guarda("flare_referrer", document.referrer || "");
 
+  /* API de Conversões (servidor): mesmo event_id do pixel, para a Meta contar uma vez só */
+  function novoId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2); }
+  function cookie(n) { var m = document.cookie.match("(?:^|; )" + n + "=([^;]*)"); return m ? decodeURIComponent(m[1]) : ""; }
+  function capi(nome, id, extra) {
+    if (!temBanco || !ajustes.meta_pixel_id) return;
+    var fbc = cookie("_fbc");
+    if (!fbc && le("flare_fbclid")) fbc = "fb.1." + Date.now() + "." + le("flare_fbclid");
+    var corpo = Object.assign({ event_name: nome, event_id: id, url: location.href, fbp: cookie("_fbp"), fbc: fbc, external_id: visitanteId() }, extra || {});
+    fetch(CFG.supabaseUrl + "/functions/v1/meta-capi", {
+      method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey },
+      body: JSON.stringify(corpo)
+    }).catch(function () {});
+  }
+
   function addScript(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
   function idValido(v, re) { v = (v || "").trim(); return re.test(v) ? v : ""; }
 
@@ -57,7 +72,9 @@
       /* Código base oficial do Meta Pixel */
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
       window.fbq("init", pixel);
-      window.fbq("track", "PageView");
+      var pvId = novoId();
+      window.fbq("track", "PageView", {}, { eventID: pvId });
+      capi("PageView", pvId);
     }
     if (a.head_code) {
       var tmp = document.createElement("div");
@@ -119,11 +136,17 @@
   function evento(nome, dados) {
     dados = dados || {};
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(Object.assign({ event: nome }, dados));
-    if (window.fbq) {
-      if (nome === "lead_enviado") window.fbq("track", "Lead", { content_name: "Diagnóstico gratuito" });
-      if (nome === "clique_whatsapp") window.fbq("track", "Contact");
-      if (nome === "form_inicio") window.fbq("trackCustom", "InicioFormulario");
+    var publico = Object.assign({ event: nome }, dados);
+    delete publico.capi; // dados pessoais vão só para a API de Conversões, com hash
+    window.dataLayer.push(publico);
+    var mapa = { lead_enviado: "Lead", clique_whatsapp: "Contact", form_inicio: "InicioFormulario" };
+    if (mapa[nome] && ajustes.meta_pixel_id) {
+      var eid = novoId();
+      if (window.fbq) {
+        if (nome === "form_inicio") window.fbq("trackCustom", "InicioFormulario", {}, { eventID: eid });
+        else window.fbq("track", mapa[nome], nome === "lead_enviado" ? { content_name: "Diagnóstico gratuito" } : {}, { eventID: eid });
+      }
+      capi(mapa[nome], eid, dados.capi);
     }
     if (window.gtag) {
       if (nome === "lead_enviado") {
@@ -427,7 +450,7 @@
       }).catch(function () {});
     }
 
-    evento("lead_enviado", { segmento: d.segmento, faturamento: d.faturamento });
+    evento("lead_enviado", { segmento: d.segmento, faturamento: d.faturamento, capi: { ph: d.whatsapp, fn: d.nome, segmento: d.segmento } });
     $(".form-corpo", form).hidden = true;
     $(".form-ok", form).hidden = false;
     form.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "center" });

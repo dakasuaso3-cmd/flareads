@@ -9,136 +9,178 @@
 <link rel="stylesheet" href="styles.css">
 <style>
   [hidden]{display:none!important}
+  body{background:#F2F5FA}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* Login */
+  .login{min-height:100vh;display:grid;place-items:center;background:var(--abismo);padding:20px}
+  .login form{width:min(420px,100%);background:#fff;border-radius:var(--raio-g);padding:38px}
+  .login img{height:50px;margin-bottom:28px;background:var(--abismo);padding:12px 16px;border-radius:12px;width:auto}
+  .login h1{font-size:1.8rem;margin-bottom:6px}
+  .login p{color:var(--cinza);margin-bottom:24px;font-size:.96rem}
   .links-login{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:18px 0 0!important}
   .links-login button{background:none;border:0;color:var(--azul);font-weight:700;font-size:.9rem;padding:4px 0}
-  body{background:var(--nevoa)}
-  .adm-topo{background:var(--abismo);color:#fff}
-  .adm-topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
-  .adm-topo img{height:26px;width:auto}
-  .adm-topo .usuario{display:flex;align-items:center;gap:16px;font-size:.92rem;color:rgba(255,255,255,.7)}
-  .adm-topo button{background:none;border:1px solid var(--linha);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
-  .abas{display:flex;gap:6px;margin:34px 0 26px;border-bottom:1px solid var(--linha-escura)}
-  .abas button{background:none;border:0;padding:12px 18px;font-weight:600;color:var(--cinza);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
-  .abas button[aria-selected="true"]{color:var(--tinta);border-color:var(--azul)}
-  .painel{display:none;padding-bottom:80px}
-  .painel.ativo{display:block}
-  .caixa{background:#fff;border:1px solid var(--linha-escura);border-radius:var(--raio-m)}
-  .resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
-  .resumo div{background:#fff;border:1px solid var(--linha-escura);border-radius:var(--raio-m);padding:18px 20px}
-  .resumo strong{display:block;font-family:var(--titulo);font-size:2rem;line-height:1;color:var(--azul)}
-  .resumo span{font-size:.88rem;color:var(--cinza)}
-  .filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
-  .filtros input,.filtros select{border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:11px 13px;background:#fff;min-width:200px}
-  .filtros input{min-width:min(340px,100%)}
-  .filtros .dir{margin-left:auto;display:flex;gap:10px}
-  .btn-p{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:0;font-weight:700;cursor:pointer;background:var(--abismo);color:#fff;text-decoration:none;font-size:.92rem}
-  .btn-p.claro{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #D5DDEB}
-  .btn-p.lima{background:var(--lima);color:var(--abismo)}
-  .tabela{width:100%;border-collapse:collapse;font-size:.94rem}
-  .tabela th{text-align:left;font-weight:600;color:var(--cinza);font-size:.85rem;padding:14px 16px;border-bottom:1px solid var(--linha-escura);white-space:nowrap}
-  .tabela td{padding:14px 16px;border-bottom:1px solid var(--linha-escura);vertical-align:top}
-  .tabela tr:last-child td{border-bottom:0}
-  .tabela td > strong{display:block}
-  .tabela td small{display:block;color:var(--cinza);font-size:.84rem}
-  .tabela select{border:1.5px solid #D5DDEB;border-radius:8px;padding:7px 9px;background:#fff;font-size:.88rem}
-  .tabela .zap-mini{display:inline-flex;align-items:center;gap:6px;color:#128C4A;font-weight:600;text-decoration:none;white-space:nowrap}
-  .tabela textarea{width:100%;min-width:180px;border:1.5px solid #D5DDEB;border-radius:8px;padding:7px 9px;font:inherit;font-size:.86rem;resize:vertical;min-height:38px}
-  .rolagem{overflow-x:auto}
-  .vazio{padding:60px 20px;text-align:center;color:var(--cinza)}
-  .vazio strong{display:block;color:var(--tinta);font-size:1.1rem;margin-bottom:6px}
-  .etiqueta{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:#E6EEF9;color:var(--azul);margin-top:4px}
-  .config{max-width:760px;padding:34px}
-  .config h2{font-size:1.7rem;max-width:none;margin-bottom:6px}
-  .config > p{color:var(--cinza);margin-bottom:28px}
-  .config .campo small{color:var(--cinza);font-size:.86rem}
-  .config textarea{width:100%;border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;min-height:130px}
-  .config fieldset{border:0;border-top:1px solid var(--linha-escura);padding-top:22px;margin-top:10px}
-  .config legend{font-weight:700;font-size:1.05rem;padding-right:12px}
+  .sem-config{max-width:640px;margin:80px auto;padding:34px;background:#fff;border-radius:var(--raio-m)}
   .aviso{padding:12px 16px;border-radius:var(--raio-p);font-size:.92rem;margin-top:16px;display:none}
   .aviso.ok{display:block;background:#E8F6EC;color:#11603A}
   .aviso.erro{display:block;background:#FDECEA;color:#912018}
-  .login{min-height:100vh;display:grid;place-items:center;background:var(--abismo);padding:20px}
-  .login form{width:min(420px,100%);background:#fff;border-radius:var(--raio-g);padding:38px}
-  .login img{height:50px;margin-bottom:28px;background:var(--abismo);padding:12px 16px;border-radius:12px;box-sizing:border-box;width:auto}
-  .login h1{font-size:1.8rem;margin-bottom:6px}
-  .login p{color:var(--cinza);margin-bottom:24px;font-size:.96rem}
-  .login .btn{width:100%;margin-top:6px}
-  .sem-config{max-width:640px;margin:80px auto;padding:34px}
-  .sem-config code{background:var(--nevoa);padding:2px 6px;border-radius:5px}
-  /* Visão geral */
-  .periodo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-  .periodo button{border:1.5px solid var(--linha-escura);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9rem;color:var(--cinza)}
-  .periodo button[aria-pressed="true"]{background:var(--abismo);border-color:var(--abismo);color:#fff}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-  .kpis div{background:#fff;border:1px solid var(--linha-escura);border-radius:var(--raio-m);padding:20px}
-  .kpis strong{display:block;font-family:var(--titulo);font-weight:800;font-size:2.2rem;line-height:1;color:var(--tinta);letter-spacing:-.03em}
-  .kpis span{display:block;margin-top:8px;font-size:.88rem;color:var(--cinza)}
-  .kpis .destaque-k{background:var(--abismo);border-color:var(--abismo)}
-  .kpis .destaque-k strong{color:var(--lima)}
-  .kpis .destaque-k span{color:rgba(255,255,255,.7)}
-  .grade-geral{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
-  .bloco{background:#fff;border:1px solid var(--linha-escura);border-radius:var(--raio-m);padding:22px}
-  .bloco h3{font-size:1.05rem;margin-bottom:4px}
-  .bloco .sub{font-size:.86rem;color:var(--cinza);margin-bottom:18px}
-  .grafico-dias{display:flex;align-items:flex-end;gap:4px;height:180px;border-bottom:1px solid var(--linha-escura);padding-top:10px}
-  .grafico-dias .col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
-  .grafico-dias .b{width:100%;max-width:28px;background:var(--azul);border-radius:5px 5px 0 0;min-height:2px;transition:height .5s var(--ease)}
-  .grafico-dias .col.tem-lead .b{background:linear-gradient(180deg,var(--lima) 0 6px,var(--azul) 6px)}
-  .grafico-dias .col:hover .b{background:var(--azul-vivo)}
-  .grafico-dias .dica{position:absolute;bottom:calc(100% + 6px);background:var(--abismo);color:#fff;font-size:.78rem;padding:6px 9px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
-  .grafico-dias .col:hover .dica,.grafico-dias .col:focus .dica{opacity:1}
-  .eixo{display:flex;justify-content:space-between;font-size:.78rem;color:var(--cinza);margin-top:8px}
-  .legenda-graf{display:flex;gap:16px;font-size:.8rem;color:var(--cinza);margin-top:10px}
-  .legenda-graf i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-  .lista-barras{display:grid;gap:12px}
-  .lista-barras .lin{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.92rem}
-  .lista-barras .lin b{font-weight:700}
-  .lista-barras .trilha{grid-column:1/-1;height:8px;border-radius:8px;background:#E8EEF7;overflow:hidden}
-  .lista-barras .trilha i{display:block;height:100%;background:var(--azul);border-radius:8px}
-  .ultimos{display:grid;gap:0}
-  .ultimos button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:none;border:0;border-top:1px solid var(--linha-escura);padding:14px 4px;width:100%}
-  .ultimos button:first-child{border-top:0}
-  .ultimos button:hover{background:var(--nevoa)}
-  .ultimos strong{font-size:.98rem}
-  .ultimos small{color:var(--cinza);font-size:.84rem}
-  .ultimos .quando{grid-row:1/3;grid-column:2;align-self:center;font-size:.82rem;color:var(--cinza)}
-  .vazio-mini{color:var(--cinza);font-size:.92rem;padding:10px 0}
-  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grade-geral{grid-template-columns:1fr}}
-  /* Ficha do lead */
-  .tabela tbody tr{cursor:pointer}
-  .tabela tbody tr:hover td{background:#F7FAFE}
-  .ficha{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(480px,100vw);background:#fff;box-shadow:-20px 0 60px rgba(3,23,61,.25)}
+
+  /* Estrutura */
+  .adm-topo{background:var(--abismo);color:#fff;position:sticky;top:0;z-index:20}
+  .adm-topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+  .adm-topo img{height:26px;width:auto}
+  .adm-topo nav{display:flex;gap:4px}
+  .adm-topo nav button{background:none;border:0;color:rgba(255,255,255,.7);font-weight:700;font-size:.93rem;padding:9px 14px;border-radius:999px}
+  .adm-topo nav button[aria-selected="true"]{background:rgba(255,255,255,.12);color:#fff}
+  .adm-topo .usuario{display:flex;align-items:center;gap:14px;font-size:.88rem;color:rgba(255,255,255,.65)}
+  .adm-topo .usuario button{background:none;border:1px solid var(--linha);color:#fff;border-radius:999px;padding:7px 14px}
+  .painel{display:none;padding:28px 0 80px}
+  .painel.ativo{display:block}
+  .barra-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .barra-topo h1{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+  .barra-topo p{color:var(--cinza);font-size:.93rem;margin-top:4px}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--linha-escura);border-radius:999px;padding:4px}
+  .seg button{background:none;border:0;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--cinza)}
+  .seg button[aria-pressed="true"]{background:var(--abismo);color:#fff}
+  .cartao{background:#fff;border:1px solid var(--linha-escura);border-radius:var(--raio-m);padding:22px}
+  .cartao h2{font-size:1.05rem;letter-spacing:-.01em;max-width:none}
+  .cartao .sub{font-size:.85rem;color:var(--cinza);margin:3px 0 18px}
+  .grade{display:grid;gap:16px;margin-bottom:16px}
+  .g-kpi{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .g-2{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g-11{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:1100px){.g-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.g-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:860px){.g-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.g-2,.g-3,.g-11{grid-template-columns:minmax(0,1fr)}}
+
+  /* KPIs */
+  .kpi{padding:18px 20px}
+  .kpi span{display:block;font-size:.84rem;color:var(--cinza);font-weight:600}
+  .kpi strong{display:block;font-family:var(--titulo);font-weight:800;font-size:clamp(1.7rem,2.4vw,2.2rem);line-height:1.1;margin-top:6px;letter-spacing:-.03em}
+  .kpi small{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#EEF2F8;color:var(--cinza)}
+  .kpi small.sobe{background:#E5F6EC;color:#137A43}
+  .kpi small.desce{background:#FDECEA;color:#A8281C}
+  .kpi.escuro{background:var(--abismo);border-color:var(--abismo);color:#fff}
+  .kpi.escuro span{color:rgba(255,255,255,.65)}
+  .kpi.escuro strong{color:var(--lima)}
+  .kpi.escuro small{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+
+  /* Gráficos */
+  .graf{width:100%;height:260px;display:block}
+  .graf text{font-family:var(--texto);font-size:11px;fill:#6B7894}
+  .legenda{display:flex;flex-wrap:wrap;gap:16px;font-size:.82rem;color:var(--cinza);margin-top:10px}
+  .legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+  .tip{position:fixed;z-index:50;pointer-events:none;background:var(--abismo);color:#fff;font-size:.8rem;line-height:1.45;padding:8px 11px;border-radius:9px;box-shadow:0 10px 30px rgba(3,23,61,.3);opacity:0;transition:opacity .12s}
+  .tip b{font-weight:700}
+  .barras{display:grid;gap:12px}
+  .barras .lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:.9rem}
+  .barras .lin b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .barras .lin span{color:var(--cinza)}
+  .barras .trilha{grid-column:1/-1;height:8px;border-radius:8px;background:#E8EEF7;overflow:hidden}
+  .barras .trilha i{display:block;height:100%;border-radius:8px;background:var(--azul)}
+  .vazio-mini{color:var(--cinza);font-size:.9rem;padding:12px 0}
+
+  /* Funil */
+  .funil{display:grid;gap:10px}
+  .funil{gap:14px}
+  .funil .etapa-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline;font-size:.9rem}
+  .funil .etapa-f b{font-weight:700}
+  .funil .etapa-f .qtd{font-family:var(--titulo);font-weight:800;font-size:1.05rem}
+  .funil .etapa-f .qtd small{font-family:var(--texto);font-weight:600;font-size:.78rem;color:var(--cinza);margin-left:6px}
+  .funil .faixa{grid-column:1/-1;height:12px;background:#EEF2F8;border-radius:8px;overflow:hidden}
+  .funil .faixa i{display:block;height:100%;border-radius:8px;background:var(--azul)}
+  .funil .etapa-f:last-child .faixa i{background:var(--lima)}
+
+  /* Tabelas */
+  .tabela{width:100%;border-collapse:collapse;font-size:.92rem}
+  .tabela th{text-align:left;font-weight:700;color:var(--cinza);font-size:.8rem;padding:12px 14px;border-bottom:1px solid var(--linha-escura);white-space:nowrap}
+  .tabela td{padding:13px 14px;border-bottom:1px solid var(--linha-escura);vertical-align:middle}
+  .tabela tbody tr:last-child td{border-bottom:0}
+  .tabela td small{display:block;color:var(--cinza);font-size:.82rem}
+  .tabela .dir{text-align:right}
+  .rolagem{overflow-x:auto}
+  .clicavel tbody tr{cursor:pointer}
+  .clicavel tbody tr:hover td{background:#F7FAFE}
+
+  /* Qualificação */
+  .qual{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .qual::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .q-quente{background:#FDEBDF;color:#B8460B}
+  .q-morno{background:#FFF5D6;color:#8A6400}
+  .q-frio{background:#E7EEF9;color:#2F5596}
+  .q-fora{background:#EEF0F3;color:#5D6675}
+  .pontos{font-size:.8rem;color:var(--cinza);margin-left:6px}
+  .barra-q{display:flex;height:14px;border-radius:8px;overflow:hidden;background:#EEF2F8;margin:6px 0 14px}
+  .barra-q i{height:100%}
+
+  /* Leads */
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .filtros input,.filtros select{border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:10px 12px;background:#fff;font-size:.92rem}
+  .filtros input{min-width:min(320px,100%);flex:1}
+  .btn-p{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;font-weight:700;background:var(--abismo);color:#fff;text-decoration:none;font-size:.9rem}
+  .btn-p.claro{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #D5DDEB}
+  .btn-p.lima{background:var(--lima);color:var(--abismo)}
+  .btn-p.btn-zap{background:#25D366;color:#fff}
+  .btn-p.perigo{background:#fff;color:#B42318;box-shadow:inset 0 0 0 1.5px #F1C4BF}
+  .btn-p.perigo-cheio{background:#B42318;color:#fff}
+  .icone-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--linha-escura);background:#fff;display:inline-grid;place-items:center;color:#B42318}
+  .icone-btn:hover{background:#FDECEA}
+  .status-tag{display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#EEF2F8;color:var(--tinta);white-space:nowrap}
+  .vazio{padding:60px 20px;text-align:center;color:var(--cinza)}
+  .vazio strong{display:block;color:var(--tinta);font-size:1.1rem;margin-bottom:6px}
+  @media (max-width:760px){
+    .tabela.leads thead{display:none}
+    .tabela.leads tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px;border-bottom:1px solid var(--linha-escura)}
+    .tabela.leads td{padding:0;border:0}
+    .tabela.leads td:nth-child(n+4){display:none}
+    .tabela.leads td:nth-child(3){grid-column:1/-1}
+    .tabela.leads td.c-qual{display:block;grid-column:2;grid-row:1}
+    .tabela.leads td:last-child{display:block;grid-column:2;grid-row:2;justify-self:end}
+  }
+
+  /* Ficha */
+  .ficha{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;max-width:100vw;width:min(500px,100vw);background:#fff;box-shadow:-20px 0 60px rgba(3,23,61,.25)}
   .ficha::backdrop{background:rgba(3,23,61,.45)}
-  .ficha-topo{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--linha-escura);position:sticky;top:0;background:#fff}
-  .ficha-topo h2{font-size:1.3rem;max-width:none}
-  .ficha-topo button{width:40px;height:40px;border-radius:50%;border:1px solid var(--linha-escura);background:#fff;display:grid;place-items:center}
+  .ficha-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px;border-bottom:1px solid var(--linha-escura);position:sticky;top:0;background:#fff;z-index:1}
+  .ficha-topo h2{font-size:1.35rem;max-width:none}
+  .ficha-topo p{color:var(--cinza);font-size:.88rem;margin-top:2px}
+  .fechar-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha-escura);background:#fff;display:grid;place-items:center}
   .ficha-corpo{padding:22px 24px 40px}
   .ficha-corpo .acoes-f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-  .ficha-corpo dl{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:.95rem;margin-bottom:22px}
-  .ficha-corpo dt{color:var(--cinza)}
-  .ficha-corpo dd{font-weight:600;word-break:break-word}
-  .ficha-corpo label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
-  .ficha-corpo select,.ficha-corpo textarea{width:100%;border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:12px;font:inherit;background:#fff}
-  .ficha-corpo textarea{min-height:110px;resize:vertical}
-  .btn-zap{background:#25D366;color:#fff}
-  @media (max-width:760px){
-    .tabela thead{display:none}
-    .tabela tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--linha-escura)}
-    .tabela td{padding:0;border:0}
-    .tabela td:nth-child(1){grid-column:2;grid-row:1;text-align:right;font-size:.84rem}
-    .tabela td:nth-child(2){grid-column:1;grid-row:1}
-    .tabela td:nth-child(3){grid-column:1/-1}
-    .tabela td:nth-child(4),.tabela td:nth-child(5),.tabela td:nth-child(7){display:none}
-    .tabela td:nth-child(6){grid-column:1/-1}
-  }
-  @media (max-width:760px){.resumo{grid-template-columns:repeat(2,1fr)}.filtros .dir{margin-left:0}.abas{overflow-x:auto}.abas button{white-space:nowrap;padding:12px 14px}#usuario-email{display:none}}
+  .ficha h3{font-size:.95rem;margin:22px 0 10px}
+  .ficha dl{display:grid;grid-template-columns:130px 1fr;gap:9px 14px;font-size:.93rem}
+  .ficha dt{color:var(--cinza)}
+  .ficha dd{font-weight:600;word-break:break-word}
+  .motivos{list-style:none;display:grid;gap:8px;font-size:.9rem}
+  .motivos li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:#F5F8FC;border-radius:10px}
+  .motivos li span{min-width:0;flex:1}
+  .motivos li b{white-space:nowrap;flex:none}
+  @media (max-width:520px){.ficha dl{grid-template-columns:1fr;gap:2px}.ficha dd{margin-bottom:8px}}
+  .ficha label{display:block;font-weight:700;font-size:.9rem;margin:16px 0 6px}
+  .ficha select,.ficha textarea{width:100%;border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:11px;font:inherit;background:#fff}
+  .ficha textarea{min-height:100px;resize:vertical}
+  .zona-perigo{margin-top:30px;padding-top:20px;border-top:1px solid var(--linha-escura)}
+  .confirma{margin-top:12px;padding:16px;border-radius:var(--raio-p);background:#FDECEA;color:#7A1D14;font-size:.92rem}
+  .confirma .acoes-f{margin:12px 0 0}
+
+  /* Configurações */
+  .config{max-width:760px}
+  .config .campo small{color:var(--cinza);font-size:.85rem}
+  .config textarea{width:100%;border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;min-height:120px}
+  .config fieldset{border:0;border-top:1px solid var(--linha-escura);padding-top:20px;margin-top:8px}
+  .config legend{font-weight:700;font-size:1rem;padding-right:12px}
+  .status-capi{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;padding:6px 12px;border-radius:999px;background:#EEF2F8;color:var(--cinza);margin-bottom:18px}
+  .status-capi.on{background:#E5F6EC;color:#137A43}
+  .linha-check{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.93rem;margin-top:4px}
+  .linha-check input{width:18px;height:18px}
+  @media (max-width:760px){.adm-topo .wrap{height:auto;padding:10px 0;flex-wrap:wrap}.adm-topo nav{order:3;width:100%;overflow-x:auto}.adm-topo nav button{white-space:nowrap}#usuario-email{display:none}}
 </style>
 </head>
 <body>
 
-<div id="tela-sem-config" class="caixa sem-config" hidden>
-  <h2 style="font-size:1.6rem;max-width:none">Falta conectar o banco de dados</h2>
-  <p style="margin-top:12px;color:var(--cinza)">Preencha <code>supabaseUrl</code> e <code>supabaseKey</code> no arquivo <code>config.js</code> com os dados do projeto Supabase. Depois recarregue esta página.</p>
+<div id="tela-sem-config" class="sem-config" hidden>
+  <h2 style="font-size:1.5rem;max-width:none">Falta conectar o banco de dados</h2>
+  <p style="margin-top:12px;color:var(--cinza)">Preencha supabaseUrl e supabaseKey no arquivo config.js e recarregue a página.</p>
 </div>
 
 <div id="tela-login" class="login" hidden>
@@ -160,84 +202,124 @@
 
 <div id="tela-painel" hidden>
   <header class="adm-topo"><div class="wrap">
-    <img src="assets/logo-flareads.png" alt="FlareAds">
+    <img src="assets/logo-flareads.png" alt="FlareAds" width="130" height="26">
+    <nav role="tablist" aria-label="Seções do painel">
+      <button role="tab" aria-selected="true" aria-controls="p-relatorios" id="t-relatorios">Relatórios</button>
+      <button role="tab" aria-selected="false" aria-controls="p-leads" id="t-leads">Leads</button>
+      <button role="tab" aria-selected="false" aria-controls="p-config" id="t-config">Pixels e tags</button>
+    </nav>
     <div class="usuario"><span id="usuario-email"></span><button type="button" id="sair">Sair</button></div>
   </div></header>
 
   <main class="wrap">
-    <div class="abas" role="tablist">
-      <button role="tab" aria-selected="true" aria-controls="p-geral" id="t-geral">Visão geral</button>
-      <button role="tab" aria-selected="false" aria-controls="p-contatos" id="t-contatos">Leads</button>
-      <button role="tab" aria-selected="false" aria-controls="p-config" id="t-config">Pixels e tags</button>
-    </div>
 
-    <section class="painel ativo" id="p-geral" role="tabpanel" aria-labelledby="t-geral">
-      <div class="periodo" role="group" aria-label="Período">
-        <button type="button" data-dias="7" aria-pressed="false">7 dias</button>
-        <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
-        <button type="button" data-dias="90" aria-pressed="false">90 dias</button>
-      </div>
-      <div class="kpis">
-        <div><strong id="k-hoje">0</strong><span>visitas hoje</span></div>
-        <div><strong id="k-visitas">0</strong><span data-rot="visitas">visitas nos últimos 30 dias</span></div>
-        <div><strong id="k-visitantes">0</strong><span data-rot="visitantes">pessoas diferentes em 30 dias</span></div>
-        <div class="destaque-k"><strong id="k-leads">0</strong><span id="k-conv">leads em 30 dias</span></div>
-      </div>
-      <div class="grade-geral">
-        <div class="bloco">
-          <h3>Visitas por dia</h3>
-          <p class="sub">Passe o mouse em uma barra para ver o dia. O topo verde marca dias com lead.</p>
-          <div class="grafico-dias" id="grafico-dias"></div>
-          <div class="eixo"><span id="eixo-ini"></span><span id="eixo-fim"></span></div>
-          <div class="legenda-graf"><span><i style="background:var(--azul)"></i>Visitas</span><span><i style="background:var(--lima)"></i>Dia com lead</span></div>
-        </div>
-        <div class="bloco">
-          <h3>De onde vêm as visitas</h3>
-          <p class="sub">Pessoas diferentes por origem.</p>
-          <div class="lista-barras" id="origens"></div>
-          <h3 style="margin-top:24px">Dispositivo</h3>
-          <p class="sub">Pessoas diferentes por tipo de aparelho.</p>
-          <div class="lista-barras" id="dispositivos"></div>
+    <!-- RELATÓRIOS -->
+    <section class="painel ativo" id="p-relatorios" role="tabpanel" aria-labelledby="t-relatorios">
+      <div class="barra-topo">
+        <div><h1>Relatórios</h1><p id="periodo-texto">Últimos 30 dias, comparado aos 30 dias anteriores.</p></div>
+        <div class="seg" role="group" aria-label="Período">
+          <button type="button" data-dias="7" aria-pressed="false">7 dias</button>
+          <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
+          <button type="button" data-dias="90" aria-pressed="false">90 dias</button>
         </div>
       </div>
-      <div class="bloco">
-        <h3>Últimos leads</h3>
-        <p class="sub">Toque em um lead para ver todos os dados e chamar no WhatsApp.</p>
-        <div class="ultimos" id="ultimos"></div>
+
+      <div class="grade g-kpi">
+        <div class="cartao kpi"><span>Visitas</span><strong class="num" id="k-visitas">0</strong><small id="v-visitas">sem comparação</small></div>
+        <div class="cartao kpi"><span>Pessoas diferentes</span><strong class="num" id="k-pessoas">0</strong><small id="v-pessoas">sem comparação</small></div>
+        <div class="cartao kpi"><span>Leads</span><strong class="num" id="k-leads">0</strong><small id="v-leads">sem comparação</small></div>
+        <div class="cartao kpi"><span>Conversão</span><strong class="num" id="k-conv">0%</strong><small>leads ÷ pessoas</small></div>
+        <div class="cartao kpi escuro"><span>Leads quentes</span><strong class="num" id="k-quentes">0</strong><small id="k-quentes-sub">no período</small></div>
+      </div>
+
+      <div class="grade g-2">
+        <div class="cartao">
+          <h2>Visitas e leads por dia</h2>
+          <p class="sub">Passe o mouse ou toque no gráfico para ver cada dia.</p>
+          <svg class="graf" id="graf-dias" role="img" aria-label="Gráfico de visitas e leads por dia"></svg>
+          <div class="legenda"><span><i style="background:var(--azul)"></i>Visitas</span><span><i style="background:var(--lima);border-radius:50%"></i>Leads</span></div>
+        </div>
+        <div class="cartao">
+          <h2>Funil de vendas</h2>
+          <p class="sub">Do visitante ao cliente fechado, no período.</p>
+          <div class="funil" id="funil"></div>
+        </div>
+      </div>
+
+      <div class="grade g-11">
+        <div class="cartao">
+          <h2>De onde vêm as visitas</h2>
+          <p class="sub">Pessoas diferentes por origem, leads gerados e taxa de conversão.</p>
+          <div class="rolagem"><table class="tabela" id="tab-origens"><thead><tr><th>Origem</th><th class="dir">Pessoas</th><th class="dir">Leads</th><th class="dir">Conversão</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="cartao">
+          <h2>Qualificação dos leads</h2>
+          <p class="sub">Pontuação pelo faturamento, momento com tráfego e segmento.</p>
+          <div class="barra-q" id="barra-q"></div>
+          <div class="barras" id="lista-q"></div>
+        </div>
+      </div>
+
+      <div class="grade g-3">
+        <div class="cartao"><h2>Leads por segmento</h2><p class="sub">Tipos de negócio que mais procuram você.</p><div class="barras" id="b-segmento"></div></div>
+        <div class="cartao"><h2>Leads por faturamento</h2><p class="sub">Faixa de faturamento mensal informada.</p><div class="barras" id="b-faturamento"></div></div>
+        <div class="cartao"><h2>Dispositivo</h2><p class="sub">Pessoas diferentes por tipo de aparelho.</p><div class="barras" id="b-dispositivo"></div></div>
+      </div>
+
+      <div class="grade g-11">
+        <div class="cartao">
+          <h2>Horários de maior movimento</h2>
+          <p class="sub">Visitas por hora do dia (horário de Brasília).</p>
+          <svg class="graf" id="graf-horas" style="height:200px" role="img" aria-label="Gráfico de visitas por hora"></svg>
+        </div>
+        <div class="cartao">
+          <h2>Campanhas</h2>
+          <p class="sub">Pessoas por campanha (parâmetro utm_campaign dos anúncios).</p>
+          <div class="barras" id="b-campanhas"></div>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2>Últimos leads</h2>
+        <p class="sub">Clique em um lead para ver a ficha completa.</p>
+        <div class="rolagem"><table class="tabela clicavel" id="tab-ultimos"><thead><tr><th>Lead</th><th>Qualificação</th><th>Origem</th><th>Status</th><th class="dir">Recebido</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
 
-    <section class="painel" id="p-contatos" role="tabpanel" aria-labelledby="t-contatos">
-      <div class="resumo">
-        <div><strong id="r-total">0</strong><span>contatos no total</span></div>
-        <div><strong id="r-7d">0</strong><span>nos últimos 7 dias</span></div>
-        <div><strong id="r-novos">0</strong><span>ainda sem atendimento</span></div>
-        <div><strong id="r-fechados">0</strong><span>fechados</span></div>
-      </div>
-      <div class="filtros">
-        <input type="search" id="busca" placeholder="Buscar por nome, empresa ou WhatsApp" aria-label="Buscar contatos">
-        <select id="filtro-status" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
-        <div class="dir">
+    <!-- LEADS -->
+    <section class="painel" id="p-leads" role="tabpanel" aria-labelledby="t-leads">
+      <div class="barra-topo">
+        <div><h1>Leads</h1><p><span id="total-leads">0</span> leads no total. Clique em um lead para abrir a ficha.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn-p claro" type="button" id="atualizar">Atualizar</button>
           <button class="btn-p" type="button" id="exportar">Exportar planilha (CSV)</button>
         </div>
       </div>
-      <div class="caixa rolagem">
-        <table class="tabela">
-          <thead><tr><th>Data</th><th>Contato</th><th>Empresa</th><th>Faturamento</th><th>Origem</th><th>Status</th><th>Observações</th></tr></thead>
-          <tbody id="lista"></tbody>
-        </table>
-        <div class="vazio" id="vazio" hidden><strong>Nenhum contato por aqui ainda.</strong>Quando alguém preencher o formulário do site, ele aparece nesta lista.</div>
+      <div class="filtros">
+        <input type="search" id="busca" placeholder="Buscar por nome, empresa ou WhatsApp" aria-label="Buscar leads">
+        <select id="filtro-qual" aria-label="Filtrar por qualificação">
+          <option value="">Toda qualificação</option><option value="quente">Quente</option><option value="morno">Morno</option><option value="frio">Frio</option><option value="fora">Fora do perfil</option>
+        </select>
+        <select id="filtro-status" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
+      </div>
+      <div class="cartao" style="padding:0">
+        <div class="rolagem">
+          <table class="tabela leads clicavel">
+            <thead><tr><th>Lead</th><th class="c-qual">Qualificação</th><th>Empresa</th><th>Faturamento</th><th>Origem</th><th>Status</th><th>Recebido</th><th><span class="sr-only">Ações</span></th></tr></thead>
+            <tbody id="lista"></tbody>
+          </table>
+        </div>
+        <div class="vazio" id="vazio" hidden><strong>Nenhum lead por aqui ainda.</strong>Quando alguém preencher o formulário do site, ele aparece nesta lista.</div>
       </div>
     </section>
 
+    <!-- PIXELS -->
     <section class="painel" id="p-config" role="tabpanel" aria-labelledby="t-config">
-      <form class="caixa config" id="form-config">
-        <h2>Pixels e tags</h2>
-        <p>Cole os IDs abaixo e salve. O site passa a carregar as ferramentas na hora, e o envio do formulário dispara o evento de lead em cada uma.</p>
-        <div class="campo"><label for="c-pixel">ID do Pixel da Meta</label><input id="c-pixel" name="meta_pixel_id" inputmode="numeric" placeholder="Ex.: 123456789012345"><small>Gerenciador de Eventos da Meta. O site envia PageView, Lead (formulário) e Contact (botão do WhatsApp).</small></div>
-        <div class="campo"><label for="c-ga4">ID do Google Analytics 4</label><input id="c-ga4" name="ga4_id" placeholder="Ex.: G-ABC123XYZ"><small>Envia o evento generate_lead quando alguém preenche o formulário.</small></div>
-        <div class="campo"><label for="c-gtm">ID do Google Tag Manager</label><input id="c-gtm" name="gtm_id" placeholder="Ex.: GTM-ABC1234"><small>O site envia os eventos lead_enviado e clique_whatsapp para o dataLayer.</small></div>
+      <div class="barra-topo"><div><h1>Pixels e tags</h1><p>Cole os IDs e salve. O site passa a carregar as ferramentas na hora.</p></div></div>
+      <form class="cartao config" id="form-config">
+        <div class="campo"><label for="c-pixel">ID do Pixel da Meta</label><input id="c-pixel" name="meta_pixel_id" inputmode="numeric" placeholder="Ex.: 123456789012345"><small>O site envia PageView, InicioFormulario, Lead (formulário enviado) e Contact (botão do WhatsApp).</small></div>
+        <div class="campo"><label for="c-ga4">ID do Google Analytics 4</label><input id="c-ga4" name="ga4_id" placeholder="Ex.: G-ABC123XYZ"><small>Envia form_start, generate_lead e contact.</small></div>
+        <div class="campo"><label for="c-gtm">ID do Google Tag Manager</label><input id="c-gtm" name="gtm_id" placeholder="Ex.: GTM-ABC1234"><small>Eventos no dataLayer: form_inicio, form_etapa, lead_enviado, clique_whatsapp, clique_cta e video_play.</small></div>
         <fieldset>
           <legend>Conversão do Google Ads</legend>
           <div class="campo-duplo">
@@ -247,334 +329,546 @@
         </fieldset>
         <fieldset>
           <legend>Outros códigos</legend>
-          <div class="campo"><label for="c-head">Código extra no &lt;head&gt;</label><textarea id="c-head" name="head_code" spellcheck="false" placeholder="<!-- Ex.: pixel do TikTok, verificação de domínio, Hotjar -->"></textarea><small>Cole aqui só códigos de ferramentas que você confia. Eles rodam em todas as visitas do site.</small></div>
+          <div class="campo"><label for="c-head">Código extra no &lt;head&gt;</label><textarea id="c-head" name="head_code" spellcheck="false" placeholder="<!-- Ex.: pixel do TikTok, verificação de domínio -->"></textarea><small>Cole aqui só códigos de ferramentas que você confia. Eles rodam em todas as visitas do site.</small></div>
         </fieldset>
-        <button class="btn-p lima" type="submit" style="padding:15px 26px;margin-top:6px">Salvar pixels e tags</button>
+        <button class="btn-p lima" type="submit" style="padding:14px 24px;margin-top:6px">Salvar pixels e tags</button>
         <div class="aviso" id="config-aviso" role="status"></div>
+      </form>
+      <form class="cartao config" id="form-capi" style="margin-top:16px" autocomplete="off">
+        <h2>API de Conversões da Meta</h2>
+        <p class="sub">Envia Lead, Contact, InicioFormulario e PageView também pelo servidor, com o mesmo ID do pixel. A Meta conta cada evento uma vez só e recupera conversões que bloqueadores de anúncio escondem. Precisa do ID do Pixel salvo acima.</p>
+        <p class="status-capi" id="capi-estado">Verificando...</p>
+        <div class="campo"><label for="capi-token">Token de acesso</label><input id="capi-token" type="password" autocomplete="new-password" spellcheck="false" placeholder="Cole o token gerado no Gerenciador de Eventos"><small>Gerenciador de Eventos → seu pixel → Configurações → API de Conversões → Gerar token de acesso. O token fica guardado no servidor e nunca aparece de novo, nem no site. Deixe em branco para manter o token atual.</small></div>
+        <div class="campo"><label for="capi-teste">Código de evento de teste (opcional)</label><input id="capi-teste" spellcheck="false" placeholder="Ex.: TEST12345"><small>Use só para conferir os eventos na aba "Testar eventos" da Meta. Apague depois, senão os eventos não contam nas campanhas.</small></div>
+        <label class="linha-check"><input type="checkbox" id="capi-ativo" checked> Enviar eventos pela API de Conversões</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn-p lima" type="submit" style="padding:14px 24px">Salvar API de Conversões</button>
+          <button class="btn-p perigo" type="button" id="capi-remover" hidden>Remover token</button>
+        </div>
+        <div class="aviso" id="capi-aviso" role="status"></div>
       </form>
     </section>
   </main>
 </div>
 
 <dialog class="ficha" id="ficha" aria-labelledby="ficha-nome">
-  <div class="ficha-topo"><h2 id="ficha-nome">Lead</h2><button type="button" data-fechar-ficha aria-label="Fechar"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+  <div class="ficha-topo">
+    <div><h2 id="ficha-nome">Lead</h2><p id="ficha-empresa"></p></div>
+    <button class="fechar-x" type="button" data-fechar-ficha aria-label="Fechar ficha"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+  </div>
   <div class="ficha-corpo">
     <div class="acoes-f"><a class="btn-p btn-zap" id="ficha-zap" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+    <h3>Qualificação <span id="ficha-qual"></span></h3>
+    <ul class="motivos" id="ficha-motivos"></ul>
+    <h3>Dados do lead</h3>
     <dl id="ficha-dados"></dl>
+    <h3>Acompanhamento</h3>
     <label for="ficha-status">Status</label>
     <select id="ficha-status"></select>
     <label for="ficha-obs">Observações</label>
-    <textarea id="ficha-obs" placeholder="Anote o que conversaram, próximos passos..."></textarea>
-    <button class="btn-p" type="button" id="ficha-salvar" style="margin-top:14px">Salvar</button>
+    <textarea id="ficha-obs" placeholder="Anote o que conversaram e os próximos passos..."></textarea>
+    <div class="acoes-f" style="margin-top:14px"><button class="btn-p" type="button" id="ficha-salvar">Salvar alterações</button></div>
     <div class="aviso" id="ficha-aviso" role="status"></div>
+    <div class="zona-perigo">
+      <button class="btn-p perigo" type="button" id="ficha-excluir">Excluir lead</button>
+      <div class="confirma" id="confirma-excluir" hidden>
+        <strong>Excluir este lead de vez?</strong> Os dados de <span id="confirma-nome"></span> saem do painel e não podem ser recuperados.
+        <div class="acoes-f"><button class="btn-p perigo-cheio" type="button" id="excluir-sim">Sim, excluir lead</button><button class="btn-p claro" type="button" id="excluir-nao">Cancelar</button></div>
+      </div>
+    </div>
   </div>
 </dialog>
+
+<div class="tip" id="tip" role="tooltip"></div>
 
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script>
-(function () {
+{
   "use strict";
-  var CFG = window.FLARE_CONFIG || {};
-  var STATUS = ["Novo", "Em contato", "Reunião agendada", "Proposta enviada", "Fechado", "Perdido"];
-  function $(s) { return document.querySelector(s); }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function mostra(id) { ["#tela-sem-config", "#tela-login", "#tela-painel"].forEach(function (t) { $(t).hidden = t !== id; }); }
-  function aviso(el, tipo, msg) { el.className = "aviso " + tipo; el.textContent = msg; }
+  const CFG = window.FLARE_CONFIG || {};
+  const STATUS = ["Novo", "Em contato", "Reunião agendada", "Proposta enviada", "Fechado", "Perdido"];
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = n => Number(n || 0).toLocaleString("pt-BR");
+  const pct = (a, b) => b ? (a / b * 100) : 0;
+  const fmtPct = v => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+  const mostra = id => ["#tela-sem-config", "#tela-login", "#tela-painel"].forEach(t => { $(t).hidden = t !== id; });
+  const aviso = (el, tipo, msg) => { el.className = "aviso " + tipo; el.textContent = msg; };
 
-  if (!CFG.supabaseUrl || !CFG.supabaseKey) { mostra("#tela-sem-config"); return; }
-  var sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
-  var leads = [];
+  if (!CFG.supabaseUrl || !CFG.supabaseKey) { mostra("#tela-sem-config"); }
+  else iniciar();
 
-  /* ---------- Login, primeiro acesso e recuperação de senha ---------- */
-  var formL = $("#form-login"), avisoL = $("#login-aviso");
-  var textos = {
-    entrar:  ["Entrar no painel", "Acesso exclusivo da equipe FlareAds.", "Entrar", "current-password"],
-    criar:   ["Criar sua senha", "Use o e-mail autorizado da FlareAds. Você vai receber um e-mail para confirmar.", "Criar senha", "new-password"],
-    esqueci: ["Recuperar senha", "Enviamos um link para o seu e-mail para você criar uma senha nova.", "Enviar link", ""],
-    nova:    ["Nova senha", "Digite a nova senha com pelo menos 8 caracteres.", "Salvar nova senha", "new-password"]
+  function iniciar() {
+  const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+  let leads = [], dias = 30, resumoDados = null;
+
+  /* =========================================================
+     Qualificação do lead (0 a 100 pontos)
+     ========================================================= */
+  const P_FAT = { "Abaixo de R$ 30 mil": 0, "De R$ 30 mil a R$ 50 mil": 25, "De R$ 50 mil a R$ 100 mil": 35, "De R$ 100 mil a R$ 300 mil": 45, "De R$ 300 mil a R$ 1 milhão": 50, "Acima de R$ 1 milhão": 50 };
+  const P_TRAF = { "Estou com agência e não estou satisfeito": 30, "Já contratei agência ou gestor": 25, "Impulsiono posts por conta própria": 20, "Nunca anunciei": 10 };
+  const P_SEG = { "Restaurante ou delivery": 20, "Estética": 20, "Pilates, academia ou saúde": 20, "Farmácia": 20, "Comércio ou varejo": 20, "E-commerce": 15, "Indústria": 15, "Outro": 5 };
+  const NOMES_Q = { quente: "Quente", morno: "Morno", frio: "Frio", fora: "Fora do perfil" };
+  const CORES_Q = { quente: "#E8701A", morno: "#E0B100", frio: "#4A7BD0", fora: "#A3ABB8" };
+  function qualifica(l) {
+    const f = P_FAT[l.faturamento] ?? 0, t = P_TRAF[l.trafego] ?? 0, s = P_SEG[l.segmento] ?? 5;
+    const pontos = f + t + s;
+    let nivel = pontos >= 70 ? "quente" : pontos >= 45 ? "morno" : "frio";
+    if (l.faturamento === "Abaixo de R$ 30 mil") nivel = "fora";
+    return { pontos, nivel, motivos: [
+      ["Faturamento: " + (l.faturamento || "não informado"), f, 50],
+      ["Tráfego pago: " + (l.trafego || "não informado"), t, 30],
+      ["Segmento: " + (l.segmento || "não informado"), s, 20]
+    ] };
+  }
+  const selo = q => '<span class="qual q-' + q.nivel + '">' + NOMES_Q[q.nivel] + '</span><span class="pontos num">' + q.pontos + '</span>';
+
+  function origemLead(l) {
+    if (l.utm_source) return l.utm_source;
+    if (l.gclid) return "Google Ads";
+    if (l.fbclid) return "Meta Ads";
+    if (l.referrer) { try { const h = new URL(l.referrer).hostname.replace(/^www\./, ""); if (!/flareads/.test(h)) return h; } catch (e) {} }
+    return "Acesso direto";
+  }
+
+  /* =========================================================
+     Login, primeiro acesso e recuperação de senha
+     ========================================================= */
+  const formL = $("#form-login"), avisoL = $("#login-aviso");
+  const textos = {
+    entrar: ["Entrar no painel", "Acesso exclusivo da equipe FlareAds.", "Entrar", "current-password"],
+    criar: ["Criar sua senha", "Use o e-mail autorizado da FlareAds. Você vai receber um e-mail para confirmar.", "Criar senha", "new-password"],
+    esqueci: ["Recuperar senha", "Enviamos um link para o seu e-mail para você criar uma senha nova.", "Enviar link", "off"],
+    nova: ["Nova senha", "Digite a nova senha com pelo menos 8 caracteres.", "Salvar nova senha", "new-password"]
   };
   function modo(m) {
-    formL.setAttribute("data-modo", m);
+    formL.dataset.modo = m;
     $("[data-t-titulo]").textContent = textos[m][0];
     $("[data-t-sub]").textContent = textos[m][1];
     $("[data-t-botao]").textContent = textos[m][2];
     $("[data-c-email]").hidden = m === "nova";
     $("[data-c-senha]").hidden = m === "esqueci";
-    $("#l-senha").autocomplete = textos[m][3] || "off";
-    document.querySelectorAll("[data-ir]").forEach(function (b) {
-      var alvo = b.getAttribute("data-ir");
-      b.hidden = m === "nova" || (m === "entrar" ? alvo === "entrar" : alvo !== "entrar");
-    });
+    $("#l-senha").autocomplete = textos[m][3];
+    $$("[data-ir]").forEach(b => { const a = b.dataset.ir; b.hidden = m === "nova" || (m === "entrar" ? a === "entrar" : a !== "entrar"); });
     avisoL.className = "aviso";
   }
-  document.querySelectorAll("[data-ir]").forEach(function (b) { b.addEventListener("click", function () { modo(b.getAttribute("data-ir")); }); });
-  var urlPainel = location.origin + location.pathname;
+  $$("[data-ir]").forEach(b => b.addEventListener("click", () => modo(b.dataset.ir)));
+  const urlPainel = location.origin + location.pathname;
 
-  formL.addEventListener("submit", async function (e) {
+  formL.addEventListener("submit", async e => {
     e.preventDefault();
-    var m = formL.getAttribute("data-modo");
-    var email = $("#l-email").value.trim().toLowerCase(), senha = $("#l-senha").value;
-    if (m !== "nova" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { aviso(avisoL, "erro", "Digite um e-mail válido."); return; }
-    if (m !== "esqueci" && senha.length < 8) { aviso(avisoL, "erro", "A senha precisa ter pelo menos 8 caracteres."); return; }
-    var r;
+    const m = formL.dataset.modo, email = $("#l-email").value.trim().toLowerCase(), senha = $("#l-senha").value;
+    if (m !== "nova" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return aviso(avisoL, "erro", "Digite um e-mail válido.");
+    if (m !== "esqueci" && senha.length < 8) return aviso(avisoL, "erro", "A senha precisa ter pelo menos 8 caracteres.");
+    let r;
     if (m === "entrar") {
-      r = await sb.auth.signInWithPassword({ email: email, password: senha });
-      if (r.error) { aviso(avisoL, "erro", /confirm/i.test(r.error.message) ? "Confirme seu e-mail pelo link que enviamos antes de entrar." : "E-mail ou senha incorretos. Confira os dados e tente de novo."); return; }
+      r = await sb.auth.signInWithPassword({ email, password: senha });
+      if (r.error) return aviso(avisoL, "erro", /confirm/i.test(r.error.message) ? "Confirme seu e-mail pelo link que enviamos antes de entrar." : "E-mail ou senha incorretos. Confira os dados e tente de novo.");
       entra(r.data.session);
     } else if (m === "criar") {
-      r = await sb.auth.signUp({ email: email, password: senha, options: { emailRedirectTo: urlPainel } });
-      if (r.error) { aviso(avisoL, "erro", "Não foi possível criar o acesso: " + r.error.message); return; }
-      if (r.data.session) { entra(r.data.session); return; }
+      r = await sb.auth.signUp({ email, password: senha, options: { emailRedirectTo: urlPainel } });
+      if (r.error) return aviso(avisoL, "erro", "Não foi possível criar o acesso: " + r.error.message);
+      if (r.data.session) return entra(r.data.session);
       aviso(avisoL, "ok", "Pronto. Abra o e-mail que enviamos para " + email + ", clique no link de confirmação e depois entre aqui com a sua senha.");
     } else if (m === "esqueci") {
       r = await sb.auth.resetPasswordForEmail(email, { redirectTo: urlPainel });
-      if (r.error) { aviso(avisoL, "erro", "Não foi possível enviar o link: " + r.error.message); return; }
+      if (r.error) return aviso(avisoL, "erro", "Não foi possível enviar o link: " + r.error.message);
       aviso(avisoL, "ok", "Se esse e-mail tiver acesso, o link para criar uma senha nova chega em alguns minutos.");
-    } else if (m === "nova") {
+    } else {
       r = await sb.auth.updateUser({ password: senha });
-      if (r.error) { aviso(avisoL, "erro", "Não foi possível salvar a senha: " + r.error.message); return; }
-      var s = await sb.auth.getSession();
+      if (r.error) return aviso(avisoL, "erro", "Não foi possível salvar a senha: " + r.error.message);
+      const s = await sb.auth.getSession();
       if (s.data.session) entra(s.data.session);
     }
   });
-  $("#sair").addEventListener("click", async function () { await sb.auth.signOut(); modo("entrar"); mostra("#tela-login"); });
+  $("#sair").addEventListener("click", async () => { await sb.auth.signOut(); modo("entrar"); mostra("#tela-login"); });
 
-  var emRecuperacao = /type=recovery/.test(location.hash);
-  sb.auth.onAuthStateChange(function (ev) {
-    if (ev === "PASSWORD_RECOVERY") { emRecuperacao = true; mostra("#tela-login"); modo("nova"); }
-  });
-  sb.auth.getSession().then(function (r) {
+  let emRecuperacao = /type=recovery/.test(location.hash);
+  sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") { emRecuperacao = true; mostra("#tela-login"); modo("nova"); } });
+  sb.auth.getSession().then(r => {
     if (emRecuperacao) { mostra("#tela-login"); modo("nova"); return; }
     r.data.session ? entra(r.data.session) : mostra("#tela-login");
   });
 
   async function entra(sessao) {
-    var adm = await sb.rpc("is_admin");
+    const adm = await sb.rpc("is_admin");
     if (adm.error || adm.data !== true) {
       await sb.auth.signOut();
       mostra("#tela-login"); modo("entrar");
-      aviso(avisoL, "erro", "Este e-mail não tem acesso ao painel. Use o e-mail autorizado da FlareAds.");
-      return;
+      return aviso(avisoL, "erro", "Este e-mail não tem acesso ao painel. Use o e-mail autorizado da FlareAds.");
     }
     if (location.hash) history.replaceState(null, "", location.pathname);
     $("#usuario-email").textContent = sessao.user.email;
     mostra("#tela-painel");
-    carregaLeads();
-    carregaConfig();
+    await carregaLeads();
     carregaResumo();
+    carregaConfig();
+    carregaCapi();
   }
 
-  /* ---------- Abas ---------- */
-  [["#t-geral", "#p-geral"], ["#t-contatos", "#p-contatos"], ["#t-config", "#p-config"]].forEach(function (par, i, todos) {
-    $(par[0]).addEventListener("click", function () {
-      todos.forEach(function (o) { $(o[0]).setAttribute("aria-selected", "false"); $(o[1]).classList.remove("ativo"); });
-      $(par[0]).setAttribute("aria-selected", "true"); $(par[1]).classList.add("ativo");
-    });
-  });
+  /* =========================================================
+     Abas
+     ========================================================= */
+  const abas = [["#t-relatorios", "#p-relatorios"], ["#t-leads", "#p-leads"], ["#t-config", "#p-config"]];
+  abas.forEach(par => $(par[0]).addEventListener("click", () => {
+    abas.forEach(o => { $(o[0]).setAttribute("aria-selected", "false"); $(o[1]).classList.remove("ativo"); });
+    $(par[0]).setAttribute("aria-selected", "true"); $(par[1]).classList.add("ativo");
+    if (par[0] === "#t-relatorios" && resumoDados) desenhaGraficos();
+  }));
 
-  /* ---------- Contatos ---------- */
-  STATUS.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; $("#filtro-status").appendChild(o); });
+  /* =========================================================
+     Relatórios
+     ========================================================= */
+  const tip = $("#tip");
+  function mostraTip(html, x, y) { tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = Math.min(Math.max(8, x - w / 2), innerWidth - w - 8) + "px"; tip.style.top = (y - tip.offsetHeight - 12) + "px"; }
+  function escondeTip() { tip.style.opacity = 0; }
+
+  function variacao(el, atual, anterior) {
+    if (!anterior) { el.textContent = atual ? "novo no período" : "sem comparação"; el.className = ""; return; }
+    const v = (atual - anterior) / anterior * 100;
+    el.textContent = (v >= 0 ? "+" : "") + v.toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "% vs. anterior";
+    el.className = v > 0 ? "sobe" : v < 0 ? "desce" : "";
+  }
+  function barras(el, itens, total, cor) {
+    if (!itens.length) { el.innerHTML = '<p class="vazio-mini">Sem dados neste período.</p>'; return; }
+    el.innerHTML = itens.map(it => {
+      const p = total ? Math.round(it.n / total * 100) : 0;
+      return '<div class="lin"><b title="' + esc(it.nome) + '">' + esc(it.nome) + '</b><span class="num">' + fmt(it.n) + ' · ' + p + '%</span><span class="trilha"><i style="width:' + p + '%;background:' + (it.cor || cor || "var(--azul)") + '"></i></span></div>';
+    }).join("");
+  }
+  function conta(lista, chave) {
+    const m = new Map();
+    lista.forEach(l => { const k = (typeof chave === "function" ? chave(l) : l[chave]) || "Não informado"; m.set(k, (m.get(k) || 0) + 1); });
+    return Array.from(m, ([nome, n]) => ({ nome, n })).sort((a, b) => b.n - a.n);
+  }
+
+  async function carregaResumo() {
+    const r = await sb.rpc("painel_resumo", { dias });
+    if (r.error || !r.data) return;
+    resumoDados = r.data;
+    desenhaRelatorio();
+  }
+
+  function leadsDoPeriodo() {
+    if (!resumoDados) return [];
+    const ini = new Date(resumoDados.inicio + "T00:00:00-03:00").getTime();
+    return leads.filter(l => new Date(l.created_at).getTime() >= ini);
+  }
+
+  function desenhaRelatorio() {
+    const d = resumoDados, lp = leadsDoPeriodo();
+    $("#periodo-texto").textContent = "Últimos " + dias + " dias, comparado aos " + dias + " dias anteriores.";
+    $("#k-visitas").textContent = fmt(d.visitas_periodo);
+    $("#k-pessoas").textContent = fmt(d.visitantes_periodo);
+    $("#k-leads").textContent = fmt(d.leads_periodo);
+    $("#k-conv").textContent = fmtPct(pct(d.leads_periodo, d.visitantes_periodo));
+    variacao($("#v-visitas"), d.visitas_periodo, d.visitas_anterior);
+    variacao($("#v-pessoas"), d.visitantes_periodo, d.visitantes_anterior);
+    variacao($("#v-leads"), d.leads_periodo, d.leads_anterior);
+    const quals = lp.map(qualifica);
+    const quentes = quals.filter(q => q.nivel === "quente").length;
+    $("#k-quentes").textContent = fmt(quentes);
+    $("#k-quentes-sub").textContent = lp.length ? fmtPct(pct(quentes, lp.length)) + " dos leads" : "no período";
+
+    // Funil
+    const idx = l => STATUS.indexOf(l.status);
+    const passou = n => lp.filter(l => l.status !== "Perdido" && idx(l) >= n).length;
+    const etapas = [
+      ["Visitantes", d.visitantes_periodo],
+      ["Leads", lp.length],
+      ["Em contato", passou(1)],
+      ["Reunião agendada", passou(2)],
+      ["Proposta enviada", passou(3)],
+      ["Fechados", passou(4)]
+    ];
+    const topo = Math.max(etapas[0][1], 1);
+    $("#funil").innerHTML = etapas.map((e, i) => {
+      const w = Math.max(pct(e[1], topo), e[1] ? 4 : 0);
+      const taxa = i === 0 ? "" : "<small>" + fmtPct(pct(e[1], etapas[i - 1][1])) + " da etapa anterior</small>";
+      return '<div class="etapa-f"><b>' + e[0] + '</b><span class="qtd num">' + fmt(e[1]) + taxa + '</span><div class="faixa"><i style="width:' + w + '%"></i></div></div>';
+    }).join("");
+
+    // Origens com conversão
+    const leadsOrigem = new Map();
+    lp.forEach(l => { const o = origemLead(l); leadsOrigem.set(o, (leadsOrigem.get(o) || 0) + 1); });
+    const linhasO = d.origens.map(o => ({ nome: o.origem, pessoas: o.visitantes, leads: leadsOrigem.get(o.origem) || 0 }));
+    leadsOrigem.forEach((n, nome) => { if (!linhasO.some(x => x.nome === nome)) linhasO.push({ nome, pessoas: 0, leads: n }); });
+    $("#tab-origens tbody").innerHTML = linhasO.length ? linhasO.map(o =>
+      "<tr><td><b>" + esc(o.nome) + "</b></td><td class='dir num'>" + fmt(o.pessoas) + "</td><td class='dir num'>" + fmt(o.leads) + "</td><td class='dir num'>" + (o.pessoas ? fmtPct(pct(o.leads, o.pessoas)) : "–") + "</td></tr>"
+    ).join("") : "<tr><td colspan='4' class='vazio-mini'>Ainda sem visitas neste período.</td></tr>";
+
+    // Qualificação
+    const cont = { quente: 0, morno: 0, frio: 0, fora: 0 };
+    quals.forEach(q => cont[q.nivel]++);
+    $("#barra-q").innerHTML = Object.keys(cont).filter(k => cont[k]).map(k => '<i style="width:' + pct(cont[k], lp.length) + '%;background:' + CORES_Q[k] + '" title="' + NOMES_Q[k] + '"></i>').join("");
+    barras($("#lista-q"), Object.keys(cont).map(k => ({ nome: NOMES_Q[k], n: cont[k], cor: CORES_Q[k] })), lp.length);
+
+    barras($("#b-segmento"), conta(lp, "segmento"), lp.length);
+    const ordemFat = Object.keys(P_FAT);
+    barras($("#b-faturamento"), conta(lp, "faturamento").sort((a, b) => ordemFat.indexOf(a.nome) - ordemFat.indexOf(b.nome)), lp.length);
+    const nomesD = { celular: "Celular", computador: "Computador", tablet: "Tablet" };
+    const dv = Object.keys(d.dispositivos || {}).map(k => ({ nome: nomesD[k] || k, n: d.dispositivos[k] })).sort((a, b) => b.n - a.n);
+    barras($("#b-dispositivo"), dv, dv.reduce((s, o) => s + o.n, 0));
+    const camp = (d.campanhas || []).map(c => ({ nome: c.campanha, n: c.visitantes }));
+    if (camp.length) barras($("#b-campanhas"), camp, camp.reduce((s, o) => s + o.n, 0));
+    else $("#b-campanhas").innerHTML = '<p class="vazio-mini">Nenhuma campanha com utm_campaign no período. Use links como flareads.com.br/?utm_source=instagram&amp;utm_campaign=nome-da-campanha nos seus anúncios.</p>';
+
+    // Últimos leads
+    $("#tab-ultimos tbody").innerHTML = leads.slice(0, 8).map(l => {
+      const dt = new Date(l.created_at);
+      return "<tr data-id='" + esc(l.id) + "'><td><b>" + esc(l.nome) + "</b><small>" + esc(l.empresa) + "</small></td><td>" + selo(qualifica(l)) + "</td><td>" + esc(origemLead(l)) + "</td><td><span class='status-tag'>" + esc(l.status) + "</span></td><td class='dir'>" + dt.toLocaleDateString("pt-BR") + "<small>" + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "</small></td></tr>";
+    }).join("") || "<tr><td colspan='5' class='vazio-mini'>Nenhum lead ainda.</td></tr>";
+
+    desenhaGraficos();
+  }
+
+  /* Gráfico de linha (visitas) + pontos (leads) por dia */
+  function desenhaGraficos() {
+    if (!resumoDados || !$("#p-relatorios").classList.contains("ativo")) return;
+    graficoDias(); graficoHoras();
+  }
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, at, pai) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pai) pai.appendChild(e); return e; }
+  function escala(max) { const passos = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000]; const alvo = max / 4; const p = passos.find(x => x >= alvo) || Math.ceil(alvo); return { passo: p, topo: Math.max(p * 4, p * Math.ceil(max / p)) }; }
+
+  function graficoDias() {
+    const svg = $("#graf-dias"), dados = resumoDados.por_dia;
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.innerHTML = "";
+    const m = { t: 14, r: 12, b: 26, l: 38 }, w = W - m.l - m.r, h = H - m.t - m.b;
+    const maxV = Math.max(1, ...dados.map(x => x.visitas)), { passo, topo } = escala(maxV);
+    const maxL = Math.max(1, ...dados.map(x => x.leads));
+    const x = i => m.l + (dados.length === 1 ? w / 2 : i / (dados.length - 1) * w);
+    const y = v => m.t + h - v / topo * h;
+    for (let v = 0; v <= topo; v += passo) {
+      el("line", { x1: m.l, x2: m.l + w, y1: y(v), y2: y(v), stroke: v ? "#EEF2F8" : "#D5DDEB" }, svg);
+      const t = el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, svg); t.textContent = fmt(v);
+    }
+    const nRot = Math.min(dados.length, W < 500 ? 4 : 7);
+    for (let k = 0; k < nRot; k++) {
+      const i = Math.round(k * (dados.length - 1) / Math.max(nRot - 1, 1));
+      const t = el("text", { x: x(i), y: H - 6, "text-anchor": k === 0 ? "start" : k === nRot - 1 ? "end" : "middle" }, svg);
+      t.textContent = new Date(dados[i].dia + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "");
+    }
+    const pts = dados.map((p, i) => [x(i), y(p.visitas)]);
+    const grad = el("linearGradient", { id: "gA", x1: 0, y1: 0, x2: 0, y2: 1 }, el("defs", {}, svg));
+    el("stop", { offset: "0%", "stop-color": "#0751AC", "stop-opacity": .22 }, grad);
+    el("stop", { offset: "100%", "stop-color": "#0751AC", "stop-opacity": 0 }, grad);
+    const linha = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+    el("path", { d: linha + " L" + pts[pts.length - 1][0] + " " + (m.t + h) + " L" + pts[0][0] + " " + (m.t + h) + " Z", fill: "url(#gA)" }, svg);
+    el("path", { d: linha, fill: "none", stroke: "#0751AC", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    dados.forEach((p, i) => { if (p.leads) el("circle", { cx: x(i), cy: y(p.visitas), r: 4 + Math.min(p.leads, 5) + (p.leads / maxL) * 2, fill: "#D4DE74", stroke: "#03173D", "stroke-width": 1.5 }, svg); });
+    const guia = el("line", { y1: m.t, y2: m.t + h, stroke: "#9AA8C2", "stroke-dasharray": "3 3", opacity: 0 }, svg);
+    const area = el("rect", { x: m.l, y: m.t, width: w, height: h, fill: "transparent" }, svg);
+    function mover(ev) {
+      const r = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      const i = Math.max(0, Math.min(dados.length - 1, Math.round((px - m.l) / w * (dados.length - 1))));
+      const p = dados[i]; guia.setAttribute("x1", x(i)); guia.setAttribute("x2", x(i)); guia.setAttribute("opacity", 1);
+      mostraTip("<b>" + new Date(p.dia + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" }) + "</b><br>" + fmt(p.visitas) + " visitas · " + fmt(p.visitantes) + " pessoas<br>" + fmt(p.leads) + " lead" + (p.leads === 1 ? "" : "s"), r.left + x(i) * r.width / W, r.top + y(p.visitas) * r.height / H);
+    }
+    area.addEventListener("pointermove", mover); area.addEventListener("touchstart", mover, { passive: true });
+    area.addEventListener("pointerleave", () => { guia.setAttribute("opacity", 0); escondeTip(); });
+  }
+
+  function graficoHoras() {
+    const svg = $("#graf-horas"), dados = resumoDados.por_hora || [];
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !dados.length) return;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.innerHTML = "";
+    const m = { t: 10, r: 6, b: 24, l: 6 }, w = W - m.l - m.r, h = H - m.t - m.b;
+    const max = Math.max(1, ...dados.map(x => x.visitas)), bw = w / 24;
+    const pico = dados.reduce((a, b) => b.visitas > a.visitas ? b : a, dados[0]);
+    dados.forEach((p, i) => {
+      const bh = Math.max(p.visitas / max * h, p.visitas ? 3 : 1);
+      const r = el("rect", { x: m.l + i * bw + bw * .15, y: m.t + h - bh, width: bw * .7, height: bh, rx: 3, fill: p === pico && p.visitas ? "#D4DE74" : "#0751AC", opacity: p.visitas ? 1 : .25 }, svg);
+      r.addEventListener("pointerenter", ev => mostraTip("<b>" + String(p.hora).padStart(2, "0") + "h</b><br>" + fmt(p.visitas) + " visitas", ev.clientX, ev.clientY));
+      r.addEventListener("pointerleave", escondeTip);
+      if (i % (W < 500 ? 6 : 3) === 0) { const t = el("text", { x: m.l + i * bw + bw / 2, y: H - 6, "text-anchor": "middle" }, svg); t.textContent = String(p.hora).padStart(2, "0") + "h"; }
+    });
+  }
+  const ro = new ResizeObserver(() => desenhaGraficos());
+  ro.observe($("#graf-dias"));
+
+  $$("[data-dias]").forEach(b => b.addEventListener("click", () => {
+    dias = Number(b.dataset.dias);
+    $$("[data-dias]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    carregaResumo();
+  }));
+
+  /* =========================================================
+     Leads
+     ========================================================= */
+  STATUS.forEach(s => { $("#filtro-status").add(new Option(s)); $("#ficha-status").add(new Option(s)); });
 
   async function carregaLeads() {
-    var r = await sb.from("leads").select("*").order("created_at", { ascending: false }).limit(2000);
-    if (r.error) { $("#lista").innerHTML = '<tr><td colspan="7">Não foi possível carregar os contatos: ' + esc(r.error.message) + "</td></tr>"; return; }
+    const r = await sb.from("leads").select("*").order("created_at", { ascending: false }).limit(5000);
+    if (r.error) { $("#lista").innerHTML = "<tr><td colspan='8'>Não foi possível carregar os leads: " + esc(r.error.message) + "</td></tr>"; return; }
     leads = r.data || [];
-    resumo(); desenha(); desenhaUltimos();
-  }
-
-  function resumo() {
-    var semana = Date.now() - 7 * 864e5;
-    $("#r-total").textContent = leads.length;
-    $("#r-7d").textContent = leads.filter(function (l) { return new Date(l.created_at).getTime() > semana; }).length;
-    $("#r-novos").textContent = leads.filter(function (l) { return l.status === "Novo"; }).length;
-    $("#r-fechados").textContent = leads.filter(function (l) { return l.status === "Fechado"; }).length;
+    desenhaLeads();
+    if (resumoDados) desenhaRelatorio();
   }
 
   function filtrados() {
-    var q = $("#busca").value.trim().toLowerCase(), st = $("#filtro-status").value;
-    return leads.filter(function (l) {
-      if (st && l.status !== st) return false;
-      if (!q) return true;
-      return [l.nome, l.empresa, l.whatsapp, l.segmento].join(" ").toLowerCase().indexOf(q) >= 0;
-    });
+    const q = $("#busca").value.trim().toLowerCase(), st = $("#filtro-status").value, fq = $("#filtro-qual").value;
+    return leads.filter(l => (!st || l.status === st) && (!fq || qualifica(l).nivel === fq) &&
+      (!q || [l.nome, l.empresa, l.whatsapp, l.segmento].join(" ").toLowerCase().includes(q)));
   }
 
-  function origem(l) {
-    if (l.utm_source) return esc(l.utm_source) + (l.utm_campaign ? "<small>" + esc(l.utm_campaign) + "</small>" : "");
-    if (l.gclid) return "Google Ads";
-    if (l.fbclid) return "Meta (Facebook/Instagram)";
-    if (l.referrer) { try { return esc(new URL(l.referrer).hostname.replace("www.", "")); } catch (e) {} }
-    return "Acesso direto";
-  }
-
-  function desenha() {
-    var lista = filtrados();
+  function desenhaLeads() {
+    $("#total-leads").textContent = fmt(leads.length);
+    const lista = filtrados();
     $("#vazio").hidden = lista.length > 0;
-    if (!lista.length && leads.length) { $("#vazio").innerHTML = "<strong>Nenhum contato encontrado.</strong>Mude a busca ou o filtro de status."; }
-    $("#lista").innerHTML = lista.map(function (l) {
-      var d = new Date(l.created_at);
-      var tel = (l.whatsapp || "").replace(/\D/g, "");
-      if (tel.length <= 11) tel = "55" + tel;
-      var opts = STATUS.map(function (s) { return "<option" + (s === l.status ? " selected" : "") + ">" + s + "</option>"; }).join("");
-      return "<tr data-id='" + l.id + "'>" +
-        "<td>" + d.toLocaleDateString("pt-BR") + "<small>" + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "</small></td>" +
-        "<td><strong>" + esc(l.nome) + "</strong><a class='zap-mini' href='https://wa.me/" + tel + "' target='_blank' rel='noopener'>" + esc(l.whatsapp) + "</a></td>" +
-        "<td>" + esc(l.empresa) + "<small>" + esc(l.segmento) + "</small><span class='etiqueta'>" + esc(l.trafego) + "</span></td>" +
+    if (!lista.length && leads.length) $("#vazio").innerHTML = "<strong>Nenhum lead encontrado.</strong>Mude a busca ou os filtros.";
+    $("#lista").innerHTML = lista.map(l => {
+      const dt = new Date(l.created_at);
+      return "<tr data-id='" + esc(l.id) + "'>" +
+        "<td><b>" + esc(l.nome) + "</b><small>" + esc(l.whatsapp) + "</small></td>" +
+        "<td class='c-qual'>" + selo(qualifica(l)) + "</td>" +
+        "<td>" + esc(l.empresa) + "<small>" + esc(l.segmento) + "</small></td>" +
         "<td>" + esc(l.faturamento) + "</td>" +
-        "<td>" + origem(l) + "</td>" +
-        "<td><select data-campo='status' aria-label='Status de " + esc(l.nome) + "'>" + opts + "</select></td>" +
-        "<td><textarea data-campo='observacoes' rows='1' aria-label='Observações sobre " + esc(l.nome) + "' placeholder='Anotar...'>" + esc(l.observacoes) + "</textarea></td>" +
+        "<td>" + esc(origemLead(l)) + (l.utm_campaign ? "<small>" + esc(l.utm_campaign) + "</small>" : "") + "</td>" +
+        "<td><span class='status-tag'>" + esc(l.status) + "</span></td>" +
+        "<td>" + dt.toLocaleDateString("pt-BR") + "<small>" + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "</small></td>" +
+        "<td><button class='icone-btn' type='button' data-excluir='" + esc(l.id) + "' aria-label='Excluir lead de " + esc(l.nome) + "'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6'/></svg></button></td>" +
         "</tr>";
     }).join("");
   }
+  ["#busca", "#filtro-status", "#filtro-qual"].forEach(s => $(s).addEventListener("input", desenhaLeads));
+  $("#atualizar").addEventListener("click", async () => { await carregaLeads(); carregaResumo(); });
 
-  $("#lista").addEventListener("change", async function (e) {
-    var campo = e.target.getAttribute("data-campo");
-    if (!campo) return;
-    var id = e.target.closest("tr").getAttribute("data-id");
-    var dados = {}; dados[campo] = e.target.value;
-    var r = await sb.from("leads").update(dados).eq("id", id);
-    if (r.error) { alertaLinha(e.target, false); return; }
-    leads.forEach(function (l) { if (l.id === id) l[campo] = e.target.value; });
-    resumo(); alertaLinha(e.target, true);
-  });
-  function alertaLinha(el, ok) { el.style.borderColor = ok ? "#2E9E5B" : "#B42318"; setTimeout(function () { el.style.borderColor = ""; }, 1400); }
+  function cliqueLinha(e) {
+    const ex = e.target.closest("[data-excluir]");
+    if (ex) { abreFicha(ex.dataset.excluir, true); return; }
+    const tr = e.target.closest("tr[data-id]");
+    if (tr) abreFicha(tr.dataset.id);
+  }
+  $("#lista").addEventListener("click", cliqueLinha);
+  $("#tab-ultimos").addEventListener("click", cliqueLinha);
 
-  $("#busca").addEventListener("input", desenha);
-  $("#filtro-status").addEventListener("change", desenha);
-  $("#atualizar").addEventListener("click", function () { carregaLeads(); carregaResumo(); });
-
-  $("#exportar").addEventListener("click", function () {
-    var cols = ["created_at", "nome", "whatsapp", "empresa", "segmento", "faturamento", "trafego", "status", "observacoes", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "pagina"];
-    var linhas = [cols.join(";")].concat(filtrados().map(function (l) {
-      return cols.map(function (c) { var v = l[c] == null ? "" : String(l[c]); if (c === "created_at") v = new Date(v).toLocaleString("pt-BR"); return '"' + v.replace(/"/g, '""') + '"'; }).join(";");
-    }));
-    var blob = new Blob(["﻿" + linhas.join("\n")], { type: "text/csv;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "contatos-flareads-" + new Date().toISOString().slice(0, 10) + ".csv";
+  $("#exportar").addEventListener("click", () => {
+    const cols = [["Recebido em", l => new Date(l.created_at).toLocaleString("pt-BR")], ["Nome", "nome"], ["WhatsApp", "whatsapp"], ["Empresa", "empresa"], ["Segmento", "segmento"], ["Faturamento", "faturamento"], ["Tráfego pago", "trafego"], ["Qualificação", l => NOMES_Q[qualifica(l).nivel]], ["Pontos", l => qualifica(l).pontos], ["Status", "status"], ["Observações", "observacoes"], ["Origem", origemLead], ["Campanha", "utm_campaign"], ["Anúncio", "utm_content"], ["Palavra-chave", "utm_term"]];
+    const val = (l, c) => typeof c === "function" ? c(l) : l[c];
+    const linhas = [cols.map(c => c[0]).join(";")].concat(filtrados().map(l => cols.map(c => '"' + String(val(l, c[1]) ?? "").replace(/"/g, '""') + '"').join(";")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + linhas.join("\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = "leads-flareads.csv";
     a.click();
   });
 
-
-  /* ---------- Visão geral: visitas e últimos leads ---------- */
-  var dias = 30;
-  function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
-  function barras(el, itens, total) {
-    if (!itens.length) { el.innerHTML = '<p class="vazio-mini">Ainda sem visitas neste período.</p>'; return; }
-    el.innerHTML = itens.map(function (it) {
-      var p = total ? Math.round(it.n / total * 100) : 0;
-      return '<div class="lin"><b>' + esc(it.nome) + '</b><span>' + fmt(it.n) + ' (' + p + '%)</span><span class="trilha"><i style="width:' + p + '%"></i></span></div>';
-    }).join("");
-  }
-  async function carregaResumo() {
-    var r = await sb.rpc("painel_resumo", { dias: dias });
-    if (r.error || !r.data) return;
-    var d = r.data;
-    $("#k-hoje").textContent = fmt(d.visitas_hoje);
-    $("#k-visitas").textContent = fmt(d.visitas_periodo);
-    $("#k-visitantes").textContent = fmt(d.visitantes_periodo);
-    $("#k-leads").textContent = fmt(d.leads_periodo);
-    $("[data-rot=visitas]").textContent = "visitas nos últimos " + dias + " dias";
-    $("[data-rot=visitantes]").textContent = "pessoas diferentes em " + dias + " dias";
-    var conv = d.visitantes_periodo ? (d.leads_periodo / d.visitantes_periodo * 100) : 0;
-    $("#k-conv").textContent = "leads em " + dias + " dias · " + conv.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "% de conversão";
-    var max = Math.max.apply(null, d.por_dia.map(function (x) { return x.visitas; }).concat([1]));
-    $("#grafico-dias").innerHTML = d.por_dia.map(function (x) {
-      var dt = new Date(x.dia + "T12:00:00");
-      var rot = dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
-      return '<div class="col' + (x.leads ? ' tem-lead' : '') + '" tabindex="0"><span class="dica">' + rot + ': ' + fmt(x.visitas) + ' visitas, ' + fmt(x.visitantes) + ' pessoas' + (x.leads ? ', ' + x.leads + ' lead' + (x.leads > 1 ? 's' : '') : '') + '</span><span class="b" style="height:' + (x.visitas / max * 100) + '%"></span></div>';
-    }).join("");
-    var fmtDia = function (s) { return new Date(s + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }); };
-    if (d.por_dia.length) { $("#eixo-ini").textContent = fmtDia(d.por_dia[0].dia); $("#eixo-fim").textContent = "Hoje"; }
-    var totO = d.origens.reduce(function (s, o) { return s + o.visitantes; }, 0);
-    barras($("#origens"), d.origens.map(function (o) { return { nome: o.origem, n: o.visitantes }; }), totO);
-    var nomesD = { celular: "Celular", computador: "Computador", tablet: "Tablet" };
-    var dv = Object.keys(d.dispositivos || {}).map(function (k) { return { nome: nomesD[k] || k, n: d.dispositivos[k] }; }).sort(function (a, b) { return b.n - a.n; });
-    barras($("#dispositivos"), dv, dv.reduce(function (s, o) { return s + o.n; }, 0));
-  }
-  document.querySelectorAll("[data-dias]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      dias = Number(b.getAttribute("data-dias"));
-      document.querySelectorAll("[data-dias]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      carregaResumo();
-    });
-  });
-
-  function desenhaUltimos() {
-    var u = leads.slice(0, 6);
-    $("#ultimos").innerHTML = u.length ? u.map(function (l) {
-      var dt = new Date(l.created_at);
-      return '<button type="button" data-lead="' + l.id + '"><strong>' + esc(l.nome) + ' · ' + esc(l.empresa) + '</strong><small>' + esc(l.segmento) + ' · ' + esc(l.faturamento) + ' · ' + esc(l.status) + '</small><span class="quando">' + dt.toLocaleDateString("pt-BR") + ' ' + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + '</span></button>';
-    }).join("") : '<p class="vazio-mini">Nenhum lead ainda. Quando alguém preencher o formulário do site, ele aparece aqui.</p>';
-  }
-  $("#ultimos").addEventListener("click", function (e) { var b = e.target.closest("[data-lead]"); if (b) abreFicha(b.getAttribute("data-lead")); });
-
-  /* ---------- Ficha completa do lead ---------- */
-  var ficha = $("#ficha"), fichaId = null;
-  STATUS.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; $("#ficha-status").appendChild(o); });
-  function abreFicha(id) {
-    var l = leads.filter(function (x) { return x.id === id; })[0];
+  /* Ficha do lead */
+  const ficha = $("#ficha");
+  let fichaId = null;
+  function abreFicha(id, excluir) {
+    const l = leads.find(x => String(x.id) === String(id));
     if (!l) return;
-    fichaId = id;
-    var tel = (l.whatsapp || "").replace(/\D/g, ""); if (tel.length <= 11) tel = "55" + tel;
+    fichaId = l.id;
+    const q = qualifica(l);
+    let tel = (l.whatsapp || "").replace(/\D/g, ""); if (tel.length <= 11) tel = "55" + tel;
     $("#ficha-nome").textContent = l.nome;
-    $("#ficha-zap").href = "https://wa.me/" + tel + "?text=" + encodeURIComponent("Olá, " + l.nome.split(" ")[0] + "! Aqui é o Davi, da FlareAds. Recebi seu pedido de diagnóstico para a " + l.empresa + ".");
-    var linhas = [
-      ["Recebido em", new Date(l.created_at).toLocaleString("pt-BR")],
-      ["WhatsApp", l.whatsapp], ["Empresa", l.empresa], ["Segmento", l.segmento],
-      ["Faturamento", l.faturamento], ["Tráfego pago", l.trafego],
-      ["Origem", l.utm_source || (l.gclid ? "Google Ads" : l.fbclid ? "Meta Ads" : "Acesso direto")],
-      ["Campanha", l.utm_campaign], ["Anúncio", l.utm_content], ["Palavra-chave", l.utm_term]
-    ].filter(function (p) { return p[1]; });
-    $("#ficha-dados").innerHTML = linhas.map(function (p) { return "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>"; }).join("");
+    $("#ficha-empresa").textContent = l.empresa + (l.segmento ? " · " + l.segmento : "");
+    $("#ficha-zap").href = "https://wa.me/" + tel + "?text=" + encodeURIComponent("Olá, " + String(l.nome).split(" ")[0] + "! Aqui é o Davi, da FlareAds. Recebi seu pedido de diagnóstico para a " + l.empresa + ".");
+    $("#ficha-qual").innerHTML = selo(q);
+    $("#ficha-motivos").innerHTML = q.motivos.map(m => "<li><span>" + esc(m[0]) + "</span><b class='num'>" + m[1] + " de " + m[2] + "</b></li>").join("") +
+      (q.nivel === "fora" ? "<li><span>Faturamento abaixo do mínimo de R$ 30 mil por mês</span><b>fora do perfil</b></li>" : "");
+    const dados = [
+      ["Recebido em", new Date(l.created_at).toLocaleString("pt-BR")], ["WhatsApp", l.whatsapp], ["Empresa", l.empresa],
+      ["Segmento", l.segmento], ["Faturamento", l.faturamento], ["Tráfego pago", l.trafego], ["Origem", origemLead(l)],
+      ["Campanha", l.utm_campaign], ["Anúncio", l.utm_content], ["Palavra-chave", l.utm_term], ["Mídia", l.utm_medium]
+    ].filter(p => p[1]);
+    $("#ficha-dados").innerHTML = dados.map(p => "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>").join("");
     $("#ficha-status").value = l.status;
     $("#ficha-obs").value = l.observacoes || "";
     $("#ficha-aviso").className = "aviso";
-    if (typeof ficha.showModal === "function") ficha.showModal(); else ficha.setAttribute("open", "");
+    $("#confirma-excluir").hidden = !excluir;
+    $("#ficha-excluir").hidden = !!excluir;
+    $("#confirma-nome").textContent = l.nome;
+    if (!ficha.open) { typeof ficha.showModal === "function" ? ficha.showModal() : ficha.setAttribute("open", ""); }
+    if (excluir) $("#excluir-sim").focus();
   }
-  $("[data-fechar-ficha]").addEventListener("click", function () { ficha.close(); });
-  ficha.addEventListener("click", function (e) { if (e.target === ficha) ficha.close(); });
-  $("#ficha-salvar").addEventListener("click", async function () {
-    var dados = { status: $("#ficha-status").value, observacoes: $("#ficha-obs").value.trim() || null };
-    var r = await sb.from("leads").update(dados).eq("id", fichaId);
-    if (r.error) { aviso($("#ficha-aviso"), "erro", "Não foi possível salvar: " + r.error.message); return; }
-    leads.forEach(function (l) { if (l.id === fichaId) { l.status = dados.status; l.observacoes = dados.observacoes; } });
-    resumo(); desenha(); desenhaUltimos();
-    aviso($("#ficha-aviso"), "ok", "Salvo.");
-  });
-  $("#lista").addEventListener("click", function (e) {
-    if (e.target.closest("select, textarea, a")) return;
-    var tr = e.target.closest("tr[data-id]"); if (tr) abreFicha(tr.getAttribute("data-id"));
+  const fechaFicha = () => ficha.close();
+  $("[data-fechar-ficha]").addEventListener("click", fechaFicha);
+  ficha.addEventListener("click", e => { if (e.target === ficha) fechaFicha(); });
+
+  $("#ficha-salvar").addEventListener("click", async () => {
+    const dados = { status: $("#ficha-status").value, observacoes: $("#ficha-obs").value.trim() || null };
+    const r = await sb.from("leads").update(dados).eq("id", fichaId);
+    if (r.error) return aviso($("#ficha-aviso"), "erro", "Não foi possível salvar: " + r.error.message);
+    const l = leads.find(x => x.id === fichaId); Object.assign(l, dados);
+    desenhaLeads(); if (resumoDados) desenhaRelatorio();
+    aviso($("#ficha-aviso"), "ok", "Alterações salvas.");
   });
 
-  /* ---------- Pixels e tags ---------- */
-  var formC = $("#form-config");
-  async function carregaConfig() {
-    var r = await sb.from("site_settings").select("*").eq("id", 1).maybeSingle();
-    if (r.data) Array.prototype.forEach.call(formC.elements, function (el) { if (el.name) el.value = r.data[el.name] || ""; });
+  $("#ficha-excluir").addEventListener("click", () => { $("#confirma-excluir").hidden = false; $("#ficha-excluir").hidden = true; $("#excluir-sim").focus(); });
+  $("#excluir-nao").addEventListener("click", () => { $("#confirma-excluir").hidden = true; $("#ficha-excluir").hidden = false; });
+  $("#excluir-sim").addEventListener("click", async () => {
+    const botao = $("#excluir-sim"); botao.disabled = true; botao.textContent = "Excluindo...";
+    const r = await sb.from("leads").delete().eq("id", fichaId).select("id");
+    botao.disabled = false; botao.textContent = "Sim, excluir lead";
+    if (r.error || !r.data || !r.data.length) return aviso($("#ficha-aviso"), "erro", "Não foi possível excluir o lead. " + (r.error ? r.error.message : "Atualize a página e tente de novo."));
+    leads = leads.filter(x => x.id !== fichaId);
+    fechaFicha();
+    desenhaLeads(); carregaResumo();
+  });
+
+
+  /* API de Conversões */
+  async function carregaCapi() {
+    const r = await sb.rpc("capi_status");
+    const e = $("#capi-estado");
+    if (r.error || !r.data) { e.textContent = "Não foi possível verificar"; return; }
+    const d = r.data;
+    e.className = "status-capi" + (d.tem_token && d.ativo ? " on" : "");
+    e.textContent = d.tem_token ? (d.ativo ? "Ativa · token terminando em " + d.final : "Pausada · token terminando em " + d.final) : "Sem token configurado";
+    $("#capi-token").placeholder = d.tem_token ? "Token salvo (termina em " + d.final + "). Cole outro para trocar." : "Cole o token gerado no Gerenciador de Eventos";
+    $("#capi-teste").value = d.test_event_code || "";
+    $("#capi-ativo").checked = d.ativo !== false;
+    $("#capi-remover").hidden = !d.tem_token;
   }
-  var formatos = {
+  async function salvaCapi(token) {
+    const a = $("#capi-aviso");
+    const r = await sb.rpc("capi_salvar", { novo_token: token, codigo_teste: $("#capi-teste").value.trim(), ligado: $("#capi-ativo").checked });
+    if (r.error) return aviso(a, "erro", "Não foi possível salvar: " + r.error.message);
+    $("#capi-token").value = "";
+    aviso(a, "ok", token === "" ? "Token removido. Os eventos voltam a ir só pelo pixel." : "API de Conversões salva. Em até 1 minuto os eventos começam a ir pelo servidor.");
+    carregaCapi();
+  }
+  $("#form-capi").addEventListener("submit", e => {
+    e.preventDefault();
+    const t = $("#capi-token").value.trim();
+    if (t && !/^[A-Za-z0-9_-]{40,600}$/.test(t)) return aviso($("#capi-aviso"), "erro", "Esse não parece um token da Meta. Copie o token inteiro, sem espaços.");
+    salvaCapi(t || null);
+  });
+  $("#capi-remover").addEventListener("click", () => salvaCapi(""));
+
+  /* =========================================================
+     Pixels e tags
+     ========================================================= */
+  const formC = $("#form-config");
+  async function carregaConfig() {
+    const r = await sb.from("site_settings").select("*").eq("id", 1).maybeSingle();
+    if (r.data) Array.from(formC.elements).forEach(e => { if (e.name) e.value = r.data[e.name] || ""; });
+  }
+  const formatos = {
     meta_pixel_id: [/^\d{6,20}$/, "O ID do Pixel da Meta tem só números (ex.: 123456789012345)."],
     ga4_id: [/^G-[A-Z0-9]+$/i, "O ID do Google Analytics começa com G- (ex.: G-ABC123XYZ)."],
     gtm_id: [/^GTM-[A-Z0-9]+$/i, "O ID do Tag Manager começa com GTM- (ex.: GTM-ABC1234)."],
     google_ads_id: [/^AW-\d+$/i, "O ID do Google Ads começa com AW- seguido de números."]
   };
-  formC.addEventListener("submit", async function (e) {
+  formC.addEventListener("submit", async e => {
     e.preventDefault();
-    var a = $("#config-aviso"), dados = { updated_at: new Date().toISOString() };
-    for (var i = 0; i < formC.elements.length; i++) {
-      var el = formC.elements[i]; if (!el.name) continue;
-      var v = el.value.trim();
-      if (v && formatos[el.name] && !formatos[el.name][0].test(v)) { aviso(a, "erro", formatos[el.name][1]); el.focus(); return; }
-      dados[el.name] = v || null;
+    const a = $("#config-aviso"), dados = { updated_at: new Date().toISOString() };
+    for (const campo of formC.elements) {
+      if (!campo.name) continue;
+      const v = campo.value.trim();
+      if (v && formatos[campo.name] && !formatos[campo.name][0].test(v)) { campo.focus(); return aviso(a, "erro", formatos[campo.name][1]); }
+      dados[campo.name] = v || null;
     }
-    var r = await sb.from("site_settings").update(dados).eq("id", 1);
-    if (r.error) aviso(a, "erro", "Não foi possível salvar: " + r.error.message);
-    else aviso(a, "ok", "Pixels e tags salvos. Eles já valem para as próximas visitas do site.");
+    const r = await sb.from("site_settings").update(dados).eq("id", 1);
+    aviso(a, r.error ? "erro" : "ok", r.error ? "Não foi possível salvar: " + r.error.message : "Pixels e tags salvos. Eles já valem para as próximas visitas do site.");
   });
-})();
+  }
+}
 </script>
 </body>
 </html>
