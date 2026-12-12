@@ -95,6 +95,8 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
 .selo{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--linha);font-size:.9rem;font-weight:600;color:rgba(255,255,255,.88);margin-bottom:28px}
 .selo i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lima);color:var(--abismo);font-style:normal}
 .hero h1{max-width:15ch}
+.hero h1 .selo{font-family:var(--texto);letter-spacing:0;line-height:1.4}
+.hero h1 .h1-txt{display:block}
 .hero .lead{margin-top:24px;color:rgba(255,255,255,.78)}
 .hero-acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 .prova-mini{display:flex;align-items:center;gap:14px;margin-top:34px}
@@ -326,6 +328,15 @@ body.travado{overflow:hidden}
 .redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 @media (max-width:960px){.quem-somos{grid-template-columns:1fr;gap:40px}.quem-somos figure{max-width:460px}.mini-numeros{grid-template-columns:repeat(2,1fr)}}
 
+/* ---------- Tráfego pago em Criciúma (SEO local) ---------- */
+.local{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.local-texto{display:grid;gap:16px;color:var(--cinza)}
+.local-texto strong{color:var(--tinta)}
+.servicos{list-style:none;display:grid;gap:10px;margin-top:8px}
+.servicos li{position:relative;padding-left:30px;color:var(--tinta);font-weight:600}
+.servicos li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--lima)}
+@media (max-width:860px){.local{grid-template-columns:1fr;gap:24px}}
+
 /* ---------- FAQ ---------- */
 .faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
 .faq details{border-bottom:1px solid var(--linha-escura)}
@@ -351,7 +362,7 @@ body.travado{overflow:hidden}
 .rodape{background:var(--abismo);color:rgba(255,255,255,.7);padding:70px 0 34px;font-size:.95rem}
 .rodape-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--linha)}
 .rodape img{height:32px;width:auto;margin-bottom:18px}
-.rodape h4{color:var(--branco);font-size:1rem;margin-bottom:14px;font-family:var(--titulo)}
+.rodape .rod-tit{font-weight:700;color:var(--branco);font-size:1rem;margin-bottom:14px;font-family:var(--titulo)}
 .rodape ul{list-style:none;display:grid;gap:10px}
 .rodape a{text-decoration:none;transition:color .2s}
 .rodape a:hover{color:var(--lima)}
