@@ -30,6 +30,7 @@ NICHOS = {
   "pizzaria": {
     "nome": "pizzaria",
     "segmento": "Pizzaria",
+    "form": {'tag': 'Vamos encher sua pizzaria?', 'empresa': 'Nome da pizzaria', 'insta': 'Instagram da pizzaria', 'faturamento': 'Faturamento mensal da pizzaria', 'diag': 'Entendemos seu faturamento, as pizzas e combos que mais vendem, o ticket médio e quanto vem do delivery e dos aplicativos.'},
     "titulo_seo": "Tráfego Pago para Pizzarias em Criciúma/SC | FlareAds",
     "descricao": "Mais pedidos na sua pizzaria de segunda a domingo. Anúncios no Google e no Instagram para quem está com fome e perto de você. Diagnóstico gratuito.",
     "og_linhas": ["Tráfego pago para", "pizzarias em Criciúma"],
@@ -85,6 +86,7 @@ NICHOS = {
   "sushi": {
     "nome": "restaurante japonês",
     "segmento": "Restaurante japonês",
+    "form": {'tag': 'Vamos lotar seu restaurante?', 'empresa': 'Nome do restaurante', 'insta': 'Instagram do restaurante', 'faturamento': 'Faturamento mensal do restaurante', 'diag': 'Entendemos seu faturamento, o movimento do rodízio e do delivery, o ticket médio e os dias mais fracos da semana.'},
     "titulo_seo": "Tráfego Pago para Restaurante Japonês em Criciúma/SC | FlareAds",
     "descricao": "Mais mesas cheias e mais pedidos de sushi toda semana. Já geramos mais de R$ 1 milhão em vendas para um japonês em Criciúma. Diagnóstico gratuito.",
     "og_linhas": ["Tráfego pago para", "restaurante japonês"],
@@ -140,6 +142,7 @@ NICHOS = {
   "pilates": {
     "nome": "clínica de fisioterapia e pilates",
     "segmento": "Fisioterapia ou pilates",
+    "form": {'tag': 'Vamos encher sua agenda?', 'empresa': 'Nome da clínica ou estúdio', 'insta': 'Instagram da clínica ou estúdio', 'faturamento': 'Faturamento mensal da clínica', 'diag': 'Entendemos seu faturamento, quantos alunos e pacientes ativos você tem, os horários vagos e de onde vêm os novos alunos.'},
     "titulo_seo": "Tráfego Pago para Clínicas de Fisioterapia e Pilates em Criciúma/SC | FlareAds",
     "descricao": "Agenda cheia na sua clínica de fisioterapia ou estúdio de pilates. Anúncios no Google e no Instagram para quem procura perto de você. Diagnóstico gratuito.",
     "og_linhas": ["Tráfego pago para", "fisioterapia e pilates"],
@@ -232,15 +235,18 @@ def resultados(n):
 
 def formulario(n):
     d = DIAGNOSTICO
-    a = d.index('<fieldset class="passo-form" data-passo="1">')
-    b = d.index("</fieldset>", a) + len("</fieldset>")
-    oculto = ('<fieldset class="passo-form" data-passo="1" data-pular hidden>'
-              '<input type="radio" name="segmento" value="' + H.escape(n["segmento"]) + '" checked tabindex="-1" aria-hidden="true"></fieldset>')
-    d = d[:a] + oculto + d[b:]
-    d = d.replace('<fieldset class="passo-form" data-passo="2" hidden>', '<fieldset class="passo-form" data-passo="2">')
-    d = d.replace("Pergunta 1 de 4", "Pergunta 1 de 3")
-    d = d.replace("São 4 perguntas rápidas.", "São 3 perguntas rápidas.")
-    d = d.replace("<h2>Agende seu diagnóstico gratuito.</h2>", "<h2>Agende o diagnóstico gratuito da sua " + H.escape(n["nome"]) + ".</h2>" if n["nome"] != "restaurante japonês" else "<h2>Agende o diagnóstico gratuito do seu restaurante.</h2>")
+    a = d.index("<!--segmento-->")
+    b = d.index("<!--/segmento-->") + len("<!--/segmento-->")
+    d = d[:a] + '<input type="hidden" name="segmento" value="' + H.escape(n["segmento"]) + '">' + d[b:]
+    f = n["form"]
+    d = d.replace('<p class="tag-diag">Vamos acelerar?</p>', '<p class="tag-diag">' + H.escape(f["tag"]) + '</p>')
+    d = d.replace('data-rotulo-empresa>Nome da empresa</label>', 'data-rotulo-empresa>' + H.escape(f["empresa"]) + '</label>')
+    d = d.replace('placeholder="Nome da empresa" required><span class="erro">Digite o nome da empresa.</span>',
+                  'placeholder="' + H.escape(f["empresa"]) + '" required><span class="erro">Digite o ' + H.escape(f["empresa"].lower()) + '.</span>')
+    d = d.replace('data-rotulo-insta>Instagram da empresa</label>', 'data-rotulo-insta>' + H.escape(f["insta"]) + '</label>')
+    d = d.replace('placeholder="Instagram da empresa"', 'placeholder="' + H.escape(f["insta"]) + '"')
+    d = d.replace("<label for=\"f-fat\">Faturamento mensal da empresa <i>*</i></label>", "<label for=\"f-fat\">" + H.escape(f["faturamento"]) + " <i>*</i></label>")
+    d = d.replace("Entendemos seu faturamento, o que mais vende e seus canais de venda.", H.escape(f["diag"]))
     return d
 
 

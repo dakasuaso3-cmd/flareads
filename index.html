@@ -293,73 +293,79 @@
 <!-- DIAGNÓSTICO -->
 <section class="secao secao-funda" id="diagnostico">
   <div class="wrap diag">
-    <div class="revela">
-      <h2>Agende seu diagnóstico gratuito.</h2>
-      <p class="lead" style="margin-top:22px;color:rgba(255,255,255,.8)">São 4 perguntas rápidas. No final, a conversa continua no WhatsApp, e a gente responde rápido.</p>
-      <ol class="passos">
-        <li><b>1</b><div><h3>Você responde às perguntas</h3><p>E já cai no nosso WhatsApp com a mensagem pronta.</p></div></li>
-        <li><b>2</b><div><h3>Reunião de diagnóstico</h3><p>Entendemos seu faturamento, os produtos que mais vendem, o ticket médio e seus canais de venda.</p></div></li>
-        <li><b>3</b><div><h3>Apresentação da proposta</h3><p>Em uma segunda reunião, mostramos o plano para o seu negócio e quanto custa.</p></div></li>
+    <div class="revela diag-texto">
+      <p class="tag-diag">Vamos acelerar?</p>
+      <h2>Dar o próximo passo leva apenas um minuto.</h2>
+      <ol class="passos-diag">
+        <li>
+          <span class="ico-diag" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <div><h3>Preencha o formulário</h3><p>Conte um pouco sobre o seu negócio. Seus dados ficam só com a FlareAds e são usados apenas para o diagnóstico.</p></div>
+        </li>
+        <li>
+          <span class="ico-diag" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg></span>
+          <div><h3>Receba nosso contato no WhatsApp</h3><p>A conversa já começa com os seus dados, e a gente responde rápido para agendar a reunião de diagnóstico.</p></div>
+        </li>
+        <li>
+          <span class="ico-diag" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+          <div><h3>Diagnóstico e plano para o seu negócio</h3><p>Entendemos seu faturamento, o que mais vende e seus canais de venda. Na segunda reunião, apresentamos o plano e quanto custa.</p></div>
+        </li>
       </ol>
     </div>
 
-    <form class="form" id="form-lead" novalidate>
+    <form class="form-diag" id="form-lead" novalidate>
       <div class="form-corpo">
-        <div class="form-topo">
-          <button type="button" data-voltar hidden><svg width="14" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M17 7H2M8 1L2 7l6 6"/></svg>Voltar</button>
-          <span data-contador>Pergunta 1 de 4</span>
-        </div>
-        <div class="trilho-form" aria-hidden="true"><i></i></div>
-
-        <fieldset class="passo-form" data-passo="1">
-          <legend>Qual é o segmento do seu negócio?</legend>
-          <p class="ajuda">Escolha a opção mais próxima.</p>
-          <div class="opcoes">
-            <label class="opcao"><input type="radio" name="segmento" value="Restaurante ou delivery"><span>Restaurante ou delivery</span></label>
-            <label class="opcao"><input type="radio" name="segmento" value="Estética"><span>Estética</span></label>
-            <label class="opcao"><input type="radio" name="segmento" value="Pilates, academia ou saúde"><span>Pilates, academia ou saúde</span></label>
-            <label class="opcao"><input type="radio" name="segmento" value="Farmácia"><span>Farmácia</span></label>
-            <label class="opcao"><input type="radio" name="segmento" value="Comércio ou varejo"><span>Comércio ou varejo</span></label>
-            <label class="opcao"><input type="radio" name="segmento" value="E-commerce"><span>E-commerce</span></label>
-            <label class="opcao"><input type="radio" name="segmento" value="Indústria"><span>Indústria</span></label>
-            <label class="opcao"><input type="radio" name="segmento" value="Outro"><span>Outro</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="passo-form" data-passo="2" hidden>
-          <legend>Quanto o negócio fatura por mês?</legend>
-          <p class="ajuda">Uma média aproximada já ajuda.</p>
-          <div class="opcoes">
-            <label class="opcao"><input type="radio" name="faturamento" value="Abaixo de R$ 30 mil"><span>Abaixo de R$ 30 mil</span></label>
-            <label class="opcao"><input type="radio" name="faturamento" value="De R$ 30 mil a R$ 50 mil"><span>R$ 30 mil a R$ 50 mil</span></label>
-            <label class="opcao"><input type="radio" name="faturamento" value="De R$ 50 mil a R$ 100 mil"><span>R$ 50 mil a R$ 100 mil</span></label>
-            <label class="opcao"><input type="radio" name="faturamento" value="De R$ 100 mil a R$ 300 mil"><span>R$ 100 mil a R$ 300 mil</span></label>
-            <label class="opcao"><input type="radio" name="faturamento" value="De R$ 300 mil a R$ 1 milhão"><span>R$ 300 mil a R$ 1 milhão</span></label>
-            <label class="opcao"><input type="radio" name="faturamento" value="Acima de R$ 1 milhão"><span>Acima de R$ 1 milhão</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="passo-form" data-passo="3" hidden>
-          <legend>Você já investiu em tráfego pago?</legend>
-          <p class="ajuda">Sem resposta certa: isso só nos ajuda a preparar a conversa.</p>
-          <div class="opcoes uma">
-            <label class="opcao"><input type="radio" name="trafego" value="Nunca anunciei"><span>Nunca anunciei</span></label>
-            <label class="opcao"><input type="radio" name="trafego" value="Impulsiono posts por conta própria"><span>Impulsiono posts por conta própria</span></label>
-            <label class="opcao"><input type="radio" name="trafego" value="Já contratei agência ou gestor"><span>Já contratei agência ou gestor</span></label>
-            <label class="opcao"><input type="radio" name="trafego" value="Estou com agência e não estou satisfeito"><span>Estou com agência e não estou satisfeito</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="passo-form" data-passo="4" hidden>
-          <legend>Para quem enviamos o diagnóstico?</legend>
-          <p class="ajuda">Último passo. Ao continuar, abrimos o WhatsApp com sua mensagem pronta.</p>
-          <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required><span class="erro">Digite seu nome.</span></div>
-          <div class="campo"><label for="f-empresa">Nome da empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required><span class="erro">Digite o nome da empresa.</span></div>
-          <div class="campo"><label for="f-whats">WhatsApp com DDD</label><input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999" required><span class="erro">Digite um WhatsApp válido, com DDD.</span></div>
-          <button class="btn btn-lima enviar" type="submit">Continuar no WhatsApp <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></button>
-          <p class="form-rodape">Seus dados ficam só com a FlareAds. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
-        </fieldset>
-        <p class="erro-passo" data-erro-passo role="alert">Escolha uma opção para continuar.</p>
+        <div class="campo-p"><label class="sr-only" for="f-nome">Nome completo</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Nome completo" required><span class="erro">Digite seu nome completo.</span></div>
+        <div class="campo-p"><label class="sr-only" for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="E-mail" required><span class="erro">Digite um e-mail válido.</span></div>
+        <div class="campo-p com-ddi"><label class="sr-only" for="f-whats">WhatsApp com DDD</label><span class="ddi" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#229E45"/><path d="M10 2l7 5-7 5-7-5z" fill="#F8E509"/><circle cx="10" cy="7" r="2.8" fill="#2B49A3"/></svg>+55</span><input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(48) 99999-9999" required><span class="erro">Digite um WhatsApp válido, com DDD.</span></div>
+        <div class="campo-p"><label class="sr-only" for="f-empresa" data-rotulo-empresa>Nome da empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nome da empresa" required><span class="erro">Digite o nome da empresa.</span></div>
+        <div class="campo-p com-arroba"><label class="sr-only" for="f-insta" data-rotulo-insta>Instagram da empresa</label><span class="arroba" aria-hidden="true">@</span><input id="f-insta" name="instagram" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Instagram da empresa"></div>
+        <!--segmento-->
+        <div class="campo-s"><label for="f-segmento">Qual é o segmento do seu negócio? <i>*</i></label>
+          <select id="f-segmento" name="segmento" required>
+            <option value="">Selecione</option>
+            <option>Restaurante ou delivery</option>
+            <option>Pizzaria</option>
+            <option>Restaurante japonês</option>
+            <option>Fisioterapia ou pilates</option>
+            <option>Estética</option>
+            <option>Pilates, academia ou saúde</option>
+            <option>Farmácia</option>
+            <option>Comércio ou varejo</option>
+            <option>E-commerce</option>
+            <option>Indústria</option>
+            <option>Outro</option>
+          </select><span class="erro">Escolha o segmento.</span></div>
+        <!--/segmento-->
+        <div class="campo-s"><label for="f-conheceu">Como conheceu a FlareAds? <i>*</i></label>
+          <select id="f-conheceu" name="como_conheceu" required>
+            <option value="">Selecione</option>
+            <option>Indicação</option>
+            <option>Instagram</option>
+            <option>Anúncio</option>
+            <option>Google</option>
+            <option>Facebook</option>
+            <option>Outro</option>
+          </select><span class="erro">Escolha uma opção.</span></div>
+        <div class="campo-s"><label for="f-trafego">Já investiu em tráfego pago? <i>*</i></label>
+          <select id="f-trafego" name="trafego" required>
+            <option value="">Selecione</option>
+            <option>Nunca anunciei</option>
+            <option>Impulsiono posts por conta própria</option>
+            <option>Já contratei agência ou gestor</option>
+            <option>Estou com agência e não estou satisfeito</option>
+          </select><span class="erro">Escolha uma opção.</span></div>
+        <div class="campo-s"><label for="f-fat">Faturamento mensal da empresa <i>*</i></label>
+          <select id="f-fat" name="faturamento" required>
+            <option value="">Selecione</option>
+            <option>Abaixo de R$ 30 mil</option>
+            <option>De R$ 30 mil a R$ 50 mil</option>
+            <option>De R$ 50 mil a R$ 100 mil</option>
+            <option>De R$ 100 mil a R$ 300 mil</option>
+            <option>De R$ 300 mil a R$ 1 milhão</option>
+            <option>Acima de R$ 1 milhão</option>
+          </select><span class="erro">Escolha a faixa de faturamento.</span></div>
+        <button class="btn btn-lima enviar" type="submit">Quero meu diagnóstico gratuito <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></button>
+        <p class="form-rodape">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta. Veja a <a href="privacidade">política de privacidade</a>.</p>
       </div>
 
       <div class="form-ok" hidden role="status">

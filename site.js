@@ -349,87 +349,79 @@
   }
 
   /* =========================================================
-     7. Formulário em etapas, que termina no WhatsApp
+     7. Formulário de diagnóstico (tela única), que termina no WhatsApp
      ========================================================= */
   var form = $("#form-lead");
   if (!form) return;
-  // Em páginas de nicho, o segmento já vem marcado e a etapa fica de fora (data-pular).
-  var passos = $$("[data-passo]", form).filter(function (p) { return !p.hasAttribute("data-pular"); });
-  var voltar = $("[data-voltar]", form);
-  var contador = $("[data-contador]", form);
-  var trilho = $(".trilho-form i", form);
-  var erroPasso = $("[data-erro-passo]", form);
   var whats = $("#f-whats");
-  var passoAtual = 0, iniciou = false;
+  var insta = $("#f-insta");
+  var iniciou = false;
 
-  function irPara(i) {
-    passoAtual = i;
-    passos.forEach(function (p, j) { p.hidden = j !== i; });
-    voltar.hidden = i === 0;
-    contador.textContent = "Pergunta " + (i + 1) + " de " + passos.length;
-    trilho.style.width = ((i + 1) / passos.length * 100) + "%";
-    erroPasso.classList.remove("mostra");
-    var alvo = $("input:checked", passos[i]) || $("input", passos[i]);
-    if (alvo && i > 0) alvo.focus({ preventScroll: true });
-  }
-
-  passos.forEach(function (p, i) {
-    $$("input[type=radio]", p).forEach(function (r) {
-      r.addEventListener("change", function () {
-        if (!iniciou) { iniciou = true; evento("form_inicio"); }
-        evento("form_etapa", { etapa: i + 1, resposta: r.value });
-        setTimeout(function () { irPara(i + 1); }, calmo ? 0 : 260);
-      });
-    });
+  form.addEventListener("focusin", function () {
+    if (!iniciou) { iniciou = true; evento("form_inicio"); }
   });
-  voltar.addEventListener("click", function () { irPara(Math.max(0, passoAtual - 1)); });
-  irPara(0);
 
   whats.addEventListener("input", function () {
-    var d = whats.value.replace(/\D/g, "").slice(0, 11), f = d;
+    var d = whats.value.replace(/\D/g, "");
+    if (d.length > 11 && d.indexOf("55") === 0) d = d.slice(2);
+    d = d.slice(0, 11);
+    var f = d;
     if (d.length > 2) f = "(" + d.slice(0, 2) + ") " + d.slice(2);
     if (d.length > 6) f = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(d.length - 4);
     whats.value = f;
   });
+  if (insta) insta.addEventListener("blur", function () {
+    insta.value = insta.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@+/, "").replace(/[/?#].*$/, "");
+  });
 
-  function validaContato() {
-    var ok = true;
-    $$("[data-passo='4'] input[required]", form).forEach(function (el) {
-      var valido = el.value.trim().length > 1;
-      if (el === whats) valido = el.value.replace(/\D/g, "").length >= 10;
-      el.closest(".campo").classList.toggle("invalido", !valido);
-      el.setAttribute("aria-invalid", valido ? "false" : "true");
-      if (!valido && ok) { el.focus(); ok = false; }
+  var regras = {
+    nome: function (v) { return v.trim().length >= 2; },
+    email: function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v.trim()); },
+    whatsapp: function (v) { return v.replace(/\D/g, "").length >= 10; },
+    empresa: function (v) { return v.trim().length >= 2; }
+  };
+  function valida() {
+    var primeiro = null;
+    $$("[required]", form).forEach(function (el) {
+      var v = el.value || "";
+      var ok = regras[el.name] ? regras[el.name](v) : v.trim() !== "";
+      var caixa = el.closest(".campo-p, .campo-s");
+      if (caixa) caixa.classList.toggle("invalido", !ok);
+      el.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok && !primeiro) primeiro = el;
     });
-    return ok;
+    if (primeiro) primeiro.focus();
+    return !primeiro;
   }
-  $$("[data-passo='4'] input", form).forEach(function (el) {
-    el.addEventListener("input", function () { el.closest(".campo").classList.remove("invalido"); });
+  $$("input, select", form).forEach(function (el) {
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", function () {
+      var caixa = el.closest(".campo-p, .campo-s"); if (caixa) caixa.classList.remove("invalido");
+    });
   });
 
   var enviando = false;
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (passoAtual < passos.length - 1) {
-      if (!$("input:checked", passos[passoAtual])) { erroPasso.classList.add("mostra"); return; }
-      irPara(passoAtual + 1); return;
-    }
-    if (enviando || !validaContato()) return;
-    var falta = passos.findIndex(function (p) { return $("input[type=radio]", p) && !$("input:checked", p); });
-    if (falta >= 0) { irPara(falta); erroPasso.classList.add("mostra"); return; }
+    if (enviando || !valida()) return;
     enviando = true;
 
     var fd = new FormData(form);
+    var val = function (k) { return String(fd.get(k) || "").trim(); };
     var d = {
-      nome: String(fd.get("nome")).trim(),
-      whatsapp: String(fd.get("whatsapp")).trim(),
-      empresa: String(fd.get("empresa")).trim(),
-      segmento: fd.get("segmento"),
-      faturamento: fd.get("faturamento"),
-      trafego: fd.get("trafego")
+      nome: val("nome"),
+      email: val("email").toLowerCase(),
+      whatsapp: val("whatsapp"),
+      empresa: val("empresa"),
+      instagram: val("instagram").replace(/^@+/, "") || null,
+      segmento: val("segmento"),
+      como_conheceu: val("como_conheceu"),
+      faturamento: val("faturamento"),
+      trafego: val("trafego")
     };
     var nicho = document.body.getAttribute("data-nicho");
-    var msg = (nicho ? "Vim pela página de " + nicho + " do site.\n" : "") + "Olá, Davi! Sou " + d.nome + ", da " + d.empresa + " (" + d.segmento.toLowerCase() + ").\n" +
+    var msg = (nicho ? "Vim pela página de " + nicho + " do site.\n" : "") +
+      "Olá, Davi! Sou " + d.nome + ", da " + d.empresa + " (" + d.segmento.toLowerCase() + ").\n" +
+      (d.instagram ? "Instagram: @" + d.instagram + "\n" : "") +
       "Faturamento mensal: " + d.faturamento + ".\n" +
       "Tráfego pago: " + d.trafego + ".\n" +
       "Quero agendar meu diagnóstico gratuito.";
@@ -453,7 +445,7 @@
       }).catch(function () {});
     }
 
-    evento("lead_enviado", { segmento: d.segmento, faturamento: d.faturamento, capi: { ph: d.whatsapp, fn: d.nome, segmento: d.segmento } });
+    evento("lead_enviado", { segmento: d.segmento, faturamento: d.faturamento, capi: { ph: d.whatsapp, fn: d.nome, em: d.email, segmento: d.segmento } });
     $(".form-corpo", form).hidden = true;
     $(".form-ok", form).hidden = false;
     form.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "center" });

@@ -272,11 +272,16 @@
         <div class="cartao"><h2>Dispositivo</h2><p class="sub">Pessoas diferentes por tipo de aparelho.</p><div class="barras" id="b-dispositivo"></div></div>
       </div>
 
-      <div class="grade g-11">
+      <div class="grade g-3">
         <div class="cartao">
           <h2>Horários de maior movimento</h2>
           <p class="sub">Visitas por hora do dia (horário de Brasília).</p>
           <svg class="graf" id="graf-horas" style="height:200px" role="img" aria-label="Gráfico de visitas por hora"></svg>
+        </div>
+        <div class="cartao">
+          <h2>Como conheceram a FlareAds</h2>
+          <p class="sub">Resposta dos leads no formulário.</p>
+          <div class="barras" id="b-conheceu"></div>
         </div>
         <div class="cartao">
           <h2>Campanhas</h2>
@@ -302,7 +307,7 @@
         </div>
       </div>
       <div class="filtros">
-        <input type="search" id="busca" placeholder="Buscar por nome, empresa ou WhatsApp" aria-label="Buscar leads">
+        <input type="search" id="busca" placeholder="Buscar por nome, empresa, WhatsApp, e-mail ou Instagram" aria-label="Buscar leads">
         <select id="filtro-qual" aria-label="Filtrar por qualificação">
           <option value="">Toda qualificação</option><option value="quente">Quente</option><option value="morno">Morno</option><option value="frio">Frio</option><option value="fora">Fora do perfil</option>
         </select>
@@ -363,7 +368,7 @@
     <button class="fechar-x" type="button" data-fechar-ficha aria-label="Fechar ficha"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
   </div>
   <div class="ficha-corpo">
-    <div class="acoes-f"><a class="btn-p btn-zap" id="ficha-zap" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+    <div class="acoes-f"><a class="btn-p btn-zap" id="ficha-zap" target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn-p claro" id="ficha-insta" target="_blank" rel="noopener" hidden>Ver Instagram</a><a class="btn-p claro" id="ficha-email" hidden>Enviar e-mail</a></div>
     <h3>Qualificação <span id="ficha-qual"></span></h3>
     <ul class="motivos" id="ficha-motivos"></ul>
     <h3>Dados do lead</h3>
@@ -628,6 +633,8 @@
     barras($("#lista-q"), Object.keys(cont).map(k => ({ nome: NOMES_Q[k], n: cont[k], cor: CORES_Q[k] })), lp.length);
 
     barras($("#b-segmento"), conta(lp, "segmento"), lp.length);
+    const lpc = lp.filter(l => l.como_conheceu);
+    barras($("#b-conheceu"), conta(lpc, "como_conheceu"), lpc.length);
     const ordemFat = Object.keys(P_FAT);
     barras($("#b-faturamento"), conta(lp, "faturamento").sort((a, b) => ordemFat.indexOf(a.nome) - ordemFat.indexOf(b.nome)), lp.length);
     const nomesD = { celular: "Celular", computador: "Computador", tablet: "Tablet" };
@@ -734,7 +741,7 @@
   function filtrados() {
     const q = $("#busca").value.trim().toLowerCase(), st = $("#filtro-status").value, fq = $("#filtro-qual").value;
     return leads.filter(l => (!st || l.status === st) && (!fq || qualifica(l).nivel === fq) &&
-      (!q || [l.nome, l.empresa, l.whatsapp, l.segmento].join(" ").toLowerCase().includes(q)));
+      (!q || [l.nome, l.empresa, l.whatsapp, l.segmento, l.email, l.instagram].join(" ").toLowerCase().includes(q)));
   }
 
   function desenhaLeads() {
@@ -745,7 +752,7 @@
     $("#lista").innerHTML = lista.map(l => {
       const dt = new Date(l.created_at);
       return "<tr data-id='" + esc(l.id) + "'>" +
-        "<td><b>" + esc(l.nome) + "</b><small>" + esc(l.whatsapp) + "</small></td>" +
+        "<td><b>" + esc(l.nome) + "</b><small>" + esc(l.whatsapp) + (l.email ? " · " + esc(l.email) : "") + "</small></td>" +
         "<td class='c-qual'>" + selo(qualifica(l)) + "</td>" +
         "<td>" + esc(l.empresa) + "<small>" + esc(l.segmento) + "</small></td>" +
         "<td>" + esc(l.faturamento) + "</td>" +
@@ -769,7 +776,7 @@
   $("#tab-ultimos").addEventListener("click", cliqueLinha);
 
   $("#exportar").addEventListener("click", () => {
-    const cols = [["Recebido em", l => new Date(l.created_at).toLocaleString("pt-BR")], ["Nome", "nome"], ["WhatsApp", "whatsapp"], ["Empresa", "empresa"], ["Segmento", "segmento"], ["Faturamento", "faturamento"], ["Tráfego pago", "trafego"], ["Qualificação", l => NOMES_Q[qualifica(l).nivel]], ["Pontos", l => qualifica(l).pontos], ["Status", "status"], ["Observações", "observacoes"], ["Página", l => nomePagina(l.pagina)], ["Origem", origemLead], ["Campanha", "utm_campaign"], ["Anúncio", "utm_content"], ["Palavra-chave", "utm_term"]];
+    const cols = [["Recebido em", l => new Date(l.created_at).toLocaleString("pt-BR")], ["Nome", "nome"], ["WhatsApp", "whatsapp"], ["E-mail", "email"], ["Empresa", "empresa"], ["Instagram", "instagram"], ["Como conheceu", "como_conheceu"], ["Segmento", "segmento"], ["Faturamento", "faturamento"], ["Tráfego pago", "trafego"], ["Qualificação", l => NOMES_Q[qualifica(l).nivel]], ["Pontos", l => qualifica(l).pontos], ["Status", "status"], ["Observações", "observacoes"], ["Página", l => nomePagina(l.pagina)], ["Origem", origemLead], ["Campanha", "utm_campaign"], ["Anúncio", "utm_content"], ["Palavra-chave", "utm_term"]];
     const val = (l, c) => typeof c === "function" ? c(l) : l[c];
     const linhas = [cols.map(c => c[0]).join(";")].concat(filtrados().map(l => cols.map(c => '"' + String(val(l, c[1]) ?? "").replace(/"/g, '""') + '"').join(";")));
     const a = document.createElement("a");
@@ -790,11 +797,15 @@
     $("#ficha-nome").textContent = l.nome;
     $("#ficha-empresa").textContent = l.empresa + (l.segmento ? " · " + l.segmento : "");
     $("#ficha-zap").href = "https://wa.me/" + tel + "?text=" + encodeURIComponent("Olá, " + String(l.nome).split(" ")[0] + "! Aqui é o Davi, da FlareAds. Recebi seu pedido de diagnóstico para a " + l.empresa + ".");
+    $("#ficha-insta").hidden = !l.instagram;
+    if (l.instagram) $("#ficha-insta").href = "https://instagram.com/" + encodeURIComponent(l.instagram);
+    $("#ficha-email").hidden = !l.email;
+    if (l.email) $("#ficha-email").href = "mailto:" + l.email;
     $("#ficha-qual").innerHTML = selo(q);
     $("#ficha-motivos").innerHTML = q.motivos.map(m => "<li><span>" + esc(m[0]) + "</span><b class='num'>" + m[1] + " de " + m[2] + "</b></li>").join("") +
       (q.nivel === "fora" ? "<li><span>Faturamento abaixo do mínimo de R$ 30 mil por mês</span><b>fora do perfil</b></li>" : "");
     const dados = [
-      ["Recebido em", new Date(l.created_at).toLocaleString("pt-BR")], ["WhatsApp", l.whatsapp], ["Empresa", l.empresa],
+      ["Recebido em", new Date(l.created_at).toLocaleString("pt-BR")], ["WhatsApp", l.whatsapp], ["E-mail", l.email], ["Empresa", l.empresa], ["Instagram", l.instagram ? "@" + l.instagram : ""], ["Como conheceu", l.como_conheceu],
       ["Segmento", l.segmento], ["Faturamento", l.faturamento], ["Tráfego pago", l.trafego], ["Página", nomePagina(l.pagina)], ["Origem", origemLead(l)],
       ["Campanha", l.utm_campaign], ["Anúncio", l.utm_content], ["Palavra-chave", l.utm_term], ["Mídia", l.utm_medium]
     ].filter(p => p[1]);
