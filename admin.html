@@ -78,6 +78,8 @@
   .barras .lin span{color:var(--cinza)}
   .barras .trilha{grid-column:1/-1;height:8px;border-radius:8px;background:#E8EEF7;overflow:hidden}
   .barras .trilha i{display:block;height:100%;border-radius:8px;background:var(--azul)}
+  .barras.clicaveis .lin{cursor:pointer;border-radius:10px;padding:6px 8px;margin:-6px -8px;transition:background-color .15s}
+  .barras.clicaveis .lin:hover,.barras.clicaveis .lin:focus-visible{background:#F2F6FC}
   .vazio-mini{color:var(--cinza);font-size:.9rem;padding:12px 0}
 
   /* Funil */
@@ -117,6 +119,9 @@
   .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
   .filtros input,.filtros select{border:1.5px solid #D5DDEB;border-radius:var(--raio-p);padding:10px 12px;background:#fff;font-size:.92rem}
   .filtros input{min-width:min(320px,100%);flex:1}
+  .filtros-perguntas select{flex:1;min-width:180px}
+  .tabela.leads td{font-size:.88rem}
+  .tabela.leads td.c-resp{max-width:180px}
   .btn-p{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;font-weight:700;background:var(--abismo);color:#fff;text-decoration:none;font-size:.9rem}
   .btn-p.claro{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #D5DDEB}
   .btn-p.lima{background:var(--lima);color:var(--abismo)}
@@ -148,7 +153,7 @@
   .ficha-corpo{padding:22px 24px 40px}
   .ficha-corpo .acoes-f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
   .ficha h3{font-size:.95rem;margin:22px 0 10px}
-  .ficha dl{display:grid;grid-template-columns:130px 1fr;gap:9px 14px;font-size:.93rem}
+  .ficha dl{display:grid;grid-template-columns:170px 1fr;gap:9px 14px;font-size:.93rem}
   .ficha dt{color:var(--cinza)}
   .ficha dd{font-weight:600;word-break:break-word}
   .motivos{list-style:none;display:grid;gap:8px;font-size:.9rem}
@@ -266,10 +271,16 @@
         <div class="rolagem"><table class="tabela" id="tab-paginas"><thead><tr><th>Página</th><th class="dir">Pessoas</th><th class="dir">Visitas</th><th class="dir">Leads</th><th class="dir">Conversão</th></tr></thead><tbody></tbody></table></div>
       </div>
 
-      <div class="grade g-3">
-        <div class="cartao"><h2>Leads por segmento</h2><p class="sub">Tipos de negócio que mais procuram você.</p><div class="barras" id="b-segmento"></div></div>
-        <div class="cartao"><h2>Leads por faturamento</h2><p class="sub">Faixa de faturamento mensal informada.</p><div class="barras" id="b-faturamento"></div></div>
-        <div class="cartao"><h2>Dispositivo</h2><p class="sub">Pessoas diferentes por tipo de aparelho.</p><div class="barras" id="b-dispositivo"></div></div>
+      <div class="barra-topo" style="margin:30px 0 16px">
+        <div><h2 style="font-size:1.35rem;max-width:none">Respostas do formulário</h2><p>O que os leads do período responderam em cada pergunta do site. Clique em uma resposta para ver esses leads.</p></div>
+      </div>
+      <div class="grade g-11">
+        <div class="cartao"><h2>Qual é o segmento do seu negócio?</h2><p class="sub">Nas páginas de nicho, o segmento já vem preenchido.</p><div class="barras clicaveis" id="b-segmento" data-filtro="filtro-segmento"></div></div>
+        <div class="cartao"><h2>Como conheceu a FlareAds?</h2><p class="sub">Canal que trouxe o lead, segundo ele mesmo.</p><div class="barras clicaveis" id="b-conheceu" data-filtro="filtro-conheceu"></div></div>
+      </div>
+      <div class="grade g-11">
+        <div class="cartao"><h2>Já investiu em tráfego pago?</h2><p class="sub">Momento do lead com anúncios. Quem está insatisfeito com agência pontua mais.</p><div class="barras clicaveis" id="b-trafego" data-filtro="filtro-trafego"></div></div>
+        <div class="cartao"><h2>Faturamento mensal da empresa</h2><p class="sub">Abaixo de R$ 30 mil fica fora do perfil.</p><div class="barras clicaveis" id="b-faturamento" data-filtro="filtro-fat"></div></div>
       </div>
 
       <div class="grade g-3">
@@ -278,11 +289,7 @@
           <p class="sub">Visitas por hora do dia (horário de Brasília).</p>
           <svg class="graf" id="graf-horas" style="height:200px" role="img" aria-label="Gráfico de visitas por hora"></svg>
         </div>
-        <div class="cartao">
-          <h2>Como conheceram a FlareAds</h2>
-          <p class="sub">Resposta dos leads no formulário.</p>
-          <div class="barras" id="b-conheceu"></div>
-        </div>
+        <div class="cartao"><h2>Dispositivo</h2><p class="sub">Pessoas diferentes por tipo de aparelho.</p><div class="barras" id="b-dispositivo"></div></div>
         <div class="cartao">
           <h2>Campanhas</h2>
           <p class="sub">Pessoas por campanha (parâmetro utm_campaign dos anúncios).</p>
@@ -312,11 +319,19 @@
           <option value="">Toda qualificação</option><option value="quente">Quente</option><option value="morno">Morno</option><option value="frio">Frio</option><option value="fora">Fora do perfil</option>
         </select>
         <select id="filtro-status" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
+        <select id="filtro-pagina" aria-label="Filtrar por página"><option value="">Todas as páginas</option></select>
+      </div>
+      <div class="filtros filtros-perguntas">
+        <select id="filtro-segmento" aria-label="Filtrar por segmento"><option value="">Segmento: todos</option></select>
+        <select id="filtro-conheceu" aria-label="Filtrar por como conheceu"><option value="">Como conheceu: todos</option></select>
+        <select id="filtro-trafego" aria-label="Filtrar por tráfego pago"><option value="">Tráfego pago: todos</option></select>
+        <select id="filtro-fat" aria-label="Filtrar por faturamento"><option value="">Faturamento: todos</option></select>
+        <button class="btn-p claro" type="button" id="limpar-filtros" hidden>Limpar filtros</button>
       </div>
       <div class="cartao" style="padding:0">
         <div class="rolagem">
           <table class="tabela leads clicavel">
-            <thead><tr><th>Lead</th><th class="c-qual">Qualificação</th><th>Empresa</th><th>Faturamento</th><th>Origem</th><th>Status</th><th>Recebido</th><th><span class="sr-only">Ações</span></th></tr></thead>
+            <thead><tr><th>Lead</th><th class="c-qual">Qualificação</th><th>Empresa e segmento</th><th>Como conheceu</th><th>Tráfego pago</th><th>Faturamento</th><th>Página</th><th>Status</th><th>Recebido</th><th><span class="sr-only">Ações</span></th></tr></thead>
             <tbody id="lista"></tbody>
           </table>
         </div>
@@ -371,8 +386,10 @@
     <div class="acoes-f"><a class="btn-p btn-zap" id="ficha-zap" target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn-p claro" id="ficha-insta" target="_blank" rel="noopener" hidden>Ver Instagram</a><a class="btn-p claro" id="ficha-email" hidden>Enviar e-mail</a></div>
     <h3>Qualificação <span id="ficha-qual"></span></h3>
     <ul class="motivos" id="ficha-motivos"></ul>
-    <h3>Dados do lead</h3>
+    <h3>Respostas do formulário</h3>
     <dl id="ficha-dados"></dl>
+    <h3>Origem do acesso</h3>
+    <dl id="ficha-origem"></dl>
     <h3>Acompanhamento</h3>
     <label for="ficha-status">Status</label>
     <select id="ficha-status"></select>
@@ -550,13 +567,13 @@
     if (!itens.length) { el.innerHTML = '<p class="vazio-mini">Sem dados neste período.</p>'; return; }
     el.innerHTML = itens.map(it => {
       const p = total ? Math.round(it.n / total * 100) : 0;
-      return '<div class="lin"><b title="' + esc(it.nome) + '">' + esc(it.nome) + '</b><span class="num">' + fmt(it.n) + ' · ' + p + '%</span><span class="trilha"><i style="width:' + p + '%;background:' + (it.cor || cor || "var(--azul)") + '"></i></span></div>';
+      return '<div class="lin"' + (el.classList.contains("clicaveis") && it.valor !== undefined ? ' tabindex="0" role="button" data-valor="' + esc(it.valor) + '"' : '') + '><b title="' + esc(it.nome) + '">' + esc(it.nome) + '</b><span class="num">' + fmt(it.n) + ' · ' + p + '%</span><span class="trilha"><i style="width:' + p + '%;background:' + (it.cor || cor || "var(--azul)") + '"></i></span></div>';
     }).join("");
   }
   function conta(lista, chave) {
     const m = new Map();
     lista.forEach(l => { const k = (typeof chave === "function" ? chave(l) : l[chave]) || "Não informado"; m.set(k, (m.get(k) || 0) + 1); });
-    return Array.from(m, ([nome, n]) => ({ nome, n })).sort((a, b) => b.n - a.n);
+    return Array.from(m, ([nome, n]) => ({ nome, n, valor: nome === "Não informado" ? "" : nome })).sort((a, b) => b.n - a.n);
   }
 
   async function carregaResumo() {
@@ -635,6 +652,7 @@
     barras($("#b-segmento"), conta(lp, "segmento"), lp.length);
     const lpc = lp.filter(l => l.como_conheceu);
     barras($("#b-conheceu"), conta(lpc, "como_conheceu"), lpc.length);
+    barras($("#b-trafego"), conta(lp, "trafego").sort((a, b) => TRAFEGO.indexOf(a.nome) - TRAFEGO.indexOf(b.nome)), lp.length);
     const ordemFat = Object.keys(P_FAT);
     barras($("#b-faturamento"), conta(lp, "faturamento").sort((a, b) => ordemFat.indexOf(a.nome) - ordemFat.indexOf(b.nome)), lp.length);
     const nomesD = { celular: "Celular", computador: "Computador", tablet: "Tablet" };
@@ -738,9 +756,19 @@
     if (resumoDados) desenhaRelatorio();
   }
 
+  /* Perguntas do formulário do site, na mesma ordem e com as mesmas opções */
+  const SEGMENTOS = ["Restaurante ou delivery", "Pizzaria", "Restaurante japonês", "Fisioterapia ou pilates", "Estética", "Pilates, academia ou saúde", "Farmácia", "Comércio ou varejo", "E-commerce", "Indústria", "Outro"];
+  const CONHECEU = ["Indicação", "Instagram", "Anúncio", "Google", "Facebook", "Outro"];
+  const TRAFEGO = Object.keys(P_TRAF).reverse();
+  const FATURAMENTO = Object.keys(P_FAT);
+  const FILTROS = [["#filtro-segmento", SEGMENTOS, "segmento"], ["#filtro-conheceu", CONHECEU, "como_conheceu"], ["#filtro-trafego", TRAFEGO, "trafego"], ["#filtro-fat", FATURAMENTO, "faturamento"]];
+  FILTROS.forEach(([sel, opcoes]) => opcoes.forEach(o => $(sel).add(new Option(o))));
+  Object.keys(NOMES_PAG).filter(p => p !== "/privacidade").forEach(p => $("#filtro-pagina").add(new Option(NOMES_PAG[p], p)));
+
   function filtrados() {
-    const q = $("#busca").value.trim().toLowerCase(), st = $("#filtro-status").value, fq = $("#filtro-qual").value;
-    return leads.filter(l => (!st || l.status === st) && (!fq || qualifica(l).nivel === fq) &&
+    const q = $("#busca").value.trim().toLowerCase(), st = $("#filtro-status").value, fq = $("#filtro-qual").value, fp = $("#filtro-pagina").value;
+    return leads.filter(l => (!st || l.status === st) && (!fq || qualifica(l).nivel === fq) && (!fp || caminho(l.pagina) === fp) &&
+      FILTROS.every(([sel, , campo]) => !$(sel).value || (l[campo] || "") === $(sel).value) &&
       (!q || [l.nome, l.empresa, l.whatsapp, l.segmento, l.email, l.instagram].join(" ").toLowerCase().includes(q)));
   }
 
@@ -754,16 +782,35 @@
       return "<tr data-id='" + esc(l.id) + "'>" +
         "<td><b>" + esc(l.nome) + "</b><small>" + esc(l.whatsapp) + (l.email ? " · " + esc(l.email) : "") + "</small></td>" +
         "<td class='c-qual'>" + selo(qualifica(l)) + "</td>" +
-        "<td>" + esc(l.empresa) + "<small>" + esc(l.segmento) + "</small></td>" +
-        "<td>" + esc(l.faturamento) + "</td>" +
-        "<td>" + esc(origemLead(l)) + "<small>" + esc(nomePagina(l.pagina)) + (l.utm_campaign ? " · " + esc(l.utm_campaign) : "") + "</small></td>" +
+        "<td>" + esc(l.empresa) + (l.instagram ? " <small>@" + esc(l.instagram) + "</small>" : "") + "<small>" + esc(l.segmento) + "</small></td>" +
+        "<td class='c-resp'>" + esc(l.como_conheceu || "–") + "</td>" +
+        "<td class='c-resp'>" + esc(l.trafego || "–") + "</td>" +
+        "<td class='c-resp'>" + esc(l.faturamento || "–") + "</td>" +
+        "<td>" + esc(nomePagina(l.pagina)) + "<small>" + esc(origemLead(l)) + (l.utm_campaign ? " · " + esc(l.utm_campaign) : "") + "</small></td>" +
         "<td><span class='status-tag'>" + esc(l.status) + "</span></td>" +
         "<td>" + dt.toLocaleDateString("pt-BR") + "<small>" + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "</small></td>" +
         "<td><button class='icone-btn' type='button' data-excluir='" + esc(l.id) + "' aria-label='Excluir lead de " + esc(l.nome) + "'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6'/></svg></button></td>" +
         "</tr>";
     }).join("");
   }
-  ["#busca", "#filtro-status", "#filtro-qual"].forEach(s => $(s).addEventListener("input", desenhaLeads));
+  const TODOS_FILTROS = ["#busca", "#filtro-status", "#filtro-qual", "#filtro-pagina", "#filtro-segmento", "#filtro-conheceu", "#filtro-trafego", "#filtro-fat"];
+  function aoFiltrar() { $("#limpar-filtros").hidden = !TODOS_FILTROS.some(s => $(s).value); desenhaLeads(); }
+  TODOS_FILTROS.forEach(s => $(s).addEventListener("input", aoFiltrar));
+  $("#limpar-filtros").addEventListener("click", () => { TODOS_FILTROS.forEach(s => { $(s).value = ""; }); aoFiltrar(); });
+
+  // Clicar numa resposta do relatório abre a lista de leads já filtrada
+  $$(".barras.clicaveis").forEach(box => {
+    const abrir = alvo => {
+      const lin = alvo.closest(".lin"); if (!lin) return;
+      TODOS_FILTROS.forEach(s => { $(s).value = ""; });
+      $("#" + box.dataset.filtro).value = lin.dataset.valor;
+      aoFiltrar();
+      $("#t-leads").click();
+      window.scrollTo({ top: 0 });
+    };
+    box.addEventListener("click", e => abrir(e.target));
+    box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(e.target); } });
+  });
   $("#atualizar").addEventListener("click", async () => { await carregaLeads(); carregaResumo(); });
 
   function cliqueLinha(e) {
@@ -804,12 +851,17 @@
     $("#ficha-qual").innerHTML = selo(q);
     $("#ficha-motivos").innerHTML = q.motivos.map(m => "<li><span>" + esc(m[0]) + "</span><b class='num'>" + m[1] + " de " + m[2] + "</b></li>").join("") +
       (q.nivel === "fora" ? "<li><span>Faturamento abaixo do mínimo de R$ 30 mil por mês</span><b>fora do perfil</b></li>" : "");
-    const dados = [
-      ["Recebido em", new Date(l.created_at).toLocaleString("pt-BR")], ["WhatsApp", l.whatsapp], ["E-mail", l.email], ["Empresa", l.empresa], ["Instagram", l.instagram ? "@" + l.instagram : ""], ["Como conheceu", l.como_conheceu],
-      ["Segmento", l.segmento], ["Faturamento", l.faturamento], ["Tráfego pago", l.trafego], ["Página", nomePagina(l.pagina)], ["Origem", origemLead(l)],
+    const lista = (pares) => pares.filter(p => p[1]).map(p => "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>").join("");
+    $("#ficha-dados").innerHTML = lista([
+      ["Nome completo", l.nome], ["E-mail", l.email], ["WhatsApp", l.whatsapp], ["Nome da empresa", l.empresa],
+      ["Instagram", l.instagram ? "@" + l.instagram : "não informado"], ["Segmento", l.segmento],
+      ["Como conheceu a FlareAds?", l.como_conheceu || "não respondeu"], ["Já investiu em tráfego pago?", l.trafego],
+      ["Faturamento mensal", l.faturamento]
+    ]);
+    $("#ficha-origem").innerHTML = lista([
+      ["Recebido em", new Date(l.created_at).toLocaleString("pt-BR")], ["Página", nomePagina(l.pagina)], ["Origem", origemLead(l)],
       ["Campanha", l.utm_campaign], ["Anúncio", l.utm_content], ["Palavra-chave", l.utm_term], ["Mídia", l.utm_medium]
-    ].filter(p => p[1]);
-    $("#ficha-dados").innerHTML = dados.map(p => "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>").join("");
+    ]);
     $("#ficha-status").value = l.status;
     $("#ficha-obs").value = l.observacoes || "";
     $("#ficha-aviso").className = "aviso";
