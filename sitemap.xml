@@ -9,6 +9,27 @@
     <image:image><image:loc>https://flareads.com.br/assets/davi-expert.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://flareads.com.br/pizzaria</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://flareads.com.br/assets/og-pizzaria.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://flareads.com.br/sushi</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://flareads.com.br/assets/og-sushi.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://flareads.com.br/pilates</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://flareads.com.br/assets/og-pilates.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://flareads.com.br/privacidade</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>

@@ -328,6 +328,19 @@ body.travado{overflow:hidden}
 .redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 @media (max-width:960px){.quem-somos{grid-template-columns:1fr;gap:40px}.quem-somos figure{max-width:460px}.mini-numeros{grid-template-columns:repeat(2,1fr)}}
 
+/* ---------- Páginas de nicho: dores e "na prática" ---------- */
+.dores{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dores li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:var(--branco);border:1px solid var(--linha-escura);border-radius:var(--raio-m);padding:26px}
+.dor-num{width:44px;height:44px;border-radius:12px;background:#FDEBDF;color:#B8460B;display:grid;place-items:center;font-family:var(--titulo);font-weight:800;font-size:1.35rem;line-height:1}
+.dores h3{margin-bottom:6px}
+.dores p{color:var(--cinza);font-size:.98rem}
+.na-pratica{margin-top:18px;padding:14px 16px;border-radius:var(--raio-p);background:rgba(212,222,116,.14);border:1px solid rgba(212,222,116,.35);color:#fff!important;font-size:.95rem}
+.na-pratica b{color:var(--lima)}
+@media (max-width:760px){.dores{grid-template-columns:1fr}.dores li{padding:22px}}
+.nichos-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.nichos-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--nevoa);border:1px solid var(--linha-escura);font-weight:700;font-size:.93rem;text-decoration:none;color:var(--tinta);transition:background-color .2s,border-color .2s}
+.nichos-links a:hover{background:var(--abismo);border-color:var(--abismo);color:#fff}
+
 /* ---------- Tráfego pago em Criciúma (SEO local) ---------- */
 .local{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
 .local-texto{display:grid;gap:16px;color:var(--cinza)}

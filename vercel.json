@@ -75,5 +75,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/fisioterapia",
+      "destination": "/pilates",
+      "permanent": true
+    },
+    {
+      "source": "/restaurante-japones",
+      "destination": "/sushi",
+      "permanent": true
+    },
+    {
+      "source": "/japones",
+      "destination": "/sushi",
+      "permanent": true
+    }
   ]
 }

@@ -260,6 +260,12 @@
         </div>
       </div>
 
+      <div class="cartao" style="margin-bottom:16px">
+        <h2>Páginas do site</h2>
+        <p class="sub">Desempenho de cada página: a principal e as páginas de nicho (pizzaria, japonês, fisioterapia e pilates).</p>
+        <div class="rolagem"><table class="tabela" id="tab-paginas"><thead><tr><th>Página</th><th class="dir">Pessoas</th><th class="dir">Visitas</th><th class="dir">Leads</th><th class="dir">Conversão</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
       <div class="grade g-3">
         <div class="cartao"><h2>Leads por segmento</h2><p class="sub">Tipos de negócio que mais procuram você.</p><div class="barras" id="b-segmento"></div></div>
         <div class="cartao"><h2>Leads por faturamento</h2><p class="sub">Faixa de faturamento mensal informada.</p><div class="barras" id="b-faturamento"></div></div>
@@ -409,7 +415,7 @@
      ========================================================= */
   const P_FAT = { "Abaixo de R$ 30 mil": 0, "De R$ 30 mil a R$ 50 mil": 25, "De R$ 50 mil a R$ 100 mil": 35, "De R$ 100 mil a R$ 300 mil": 45, "De R$ 300 mil a R$ 1 milhão": 50, "Acima de R$ 1 milhão": 50 };
   const P_TRAF = { "Estou com agência e não estou satisfeito": 30, "Já contratei agência ou gestor": 25, "Impulsiono posts por conta própria": 20, "Nunca anunciei": 10 };
-  const P_SEG = { "Restaurante ou delivery": 20, "Estética": 20, "Pilates, academia ou saúde": 20, "Farmácia": 20, "Comércio ou varejo": 20, "E-commerce": 15, "Indústria": 15, "Outro": 5 };
+  const P_SEG = { "Restaurante ou delivery": 20, "Estética": 20, "Pilates, academia ou saúde": 20, "Farmácia": 20, "Comércio ou varejo": 20, "Pizzaria": 20, "Restaurante japonês": 20, "Fisioterapia ou pilates": 20, "E-commerce": 15, "Indústria": 15, "Outro": 5 };
   const NOMES_Q = { quente: "Quente", morno: "Morno", frio: "Frio", fora: "Fora do perfil" };
   const CORES_Q = { quente: "#E8701A", morno: "#E0B100", frio: "#4A7BD0", fora: "#A3ABB8" };
   function qualifica(l) {
@@ -424,6 +430,10 @@
     ] };
   }
   const selo = q => '<span class="qual q-' + q.nivel + '">' + NOMES_Q[q.nivel] + '</span><span class="pontos num">' + q.pontos + '</span>';
+
+  const NOMES_PAG = { "/": "Página inicial", "/pizzaria": "Pizzaria", "/sushi": "Restaurante japonês", "/pilates": "Fisioterapia e pilates", "/privacidade": "Privacidade" };
+  function caminho(p) { if (!p) return "/"; try { p = new URL(p, location.origin).pathname; } catch (e) {} p = p.replace(/\.html$/, "").replace(/\/index$/, "/"); return p || "/"; }
+  const nomePagina = p => NOMES_PAG[caminho(p)] || caminho(p);
 
   function origemLead(l) {
     if (l.utm_source) return l.utm_source;
@@ -548,6 +558,8 @@
     const r = await sb.rpc("painel_resumo", { dias });
     if (r.error || !r.data) return;
     resumoDados = r.data;
+    const pg = await sb.rpc("painel_paginas", { dias });
+    resumoDados.paginas = pg.error ? [] : (pg.data || []);
     desenhaRelatorio();
   }
 
@@ -598,6 +610,16 @@
     $("#tab-origens tbody").innerHTML = linhasO.length ? linhasO.map(o =>
       "<tr><td><b>" + esc(o.nome) + "</b></td><td class='dir num'>" + fmt(o.pessoas) + "</td><td class='dir num'>" + fmt(o.leads) + "</td><td class='dir num'>" + (o.pessoas ? fmtPct(pct(o.leads, o.pessoas)) : "–") + "</td></tr>"
     ).join("") : "<tr><td colspan='4' class='vazio-mini'>Ainda sem visitas neste período.</td></tr>";
+
+    // Páginas
+    const leadsPag = new Map();
+    lp.forEach(l => { const c = caminho(l.pagina); leadsPag.set(c, (leadsPag.get(c) || 0) + 1); });
+    const linhasP = (d.paginas || []).map(p => ({ c: caminho(p.pagina), pessoas: p.visitantes, visitas: p.visitas }));
+    leadsPag.forEach((n, c) => { if (!linhasP.some(x => x.c === c)) linhasP.push({ c, pessoas: 0, visitas: 0 }); });
+    $("#tab-paginas tbody").innerHTML = linhasP.length ? linhasP.map(p => {
+      const nl = leadsPag.get(p.c) || 0;
+      return "<tr><td><b>" + esc(NOMES_PAG[p.c] || p.c) + "</b><small>flareads.com.br" + esc(p.c === "/" ? "" : p.c) + "</small></td><td class='dir num'>" + fmt(p.pessoas) + "</td><td class='dir num'>" + fmt(p.visitas) + "</td><td class='dir num'>" + fmt(nl) + "</td><td class='dir num'>" + (p.pessoas ? fmtPct(pct(nl, p.pessoas)) : "–") + "</td></tr>";
+    }).join("") : "<tr><td colspan='5' class='vazio-mini'>Ainda sem visitas neste período.</td></tr>";
 
     // Qualificação
     const cont = { quente: 0, morno: 0, frio: 0, fora: 0 };
@@ -727,7 +749,7 @@
         "<td class='c-qual'>" + selo(qualifica(l)) + "</td>" +
         "<td>" + esc(l.empresa) + "<small>" + esc(l.segmento) + "</small></td>" +
         "<td>" + esc(l.faturamento) + "</td>" +
-        "<td>" + esc(origemLead(l)) + (l.utm_campaign ? "<small>" + esc(l.utm_campaign) + "</small>" : "") + "</td>" +
+        "<td>" + esc(origemLead(l)) + "<small>" + esc(nomePagina(l.pagina)) + (l.utm_campaign ? " · " + esc(l.utm_campaign) : "") + "</small></td>" +
         "<td><span class='status-tag'>" + esc(l.status) + "</span></td>" +
         "<td>" + dt.toLocaleDateString("pt-BR") + "<small>" + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "</small></td>" +
         "<td><button class='icone-btn' type='button' data-excluir='" + esc(l.id) + "' aria-label='Excluir lead de " + esc(l.nome) + "'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6'/></svg></button></td>" +
@@ -747,7 +769,7 @@
   $("#tab-ultimos").addEventListener("click", cliqueLinha);
 
   $("#exportar").addEventListener("click", () => {
-    const cols = [["Recebido em", l => new Date(l.created_at).toLocaleString("pt-BR")], ["Nome", "nome"], ["WhatsApp", "whatsapp"], ["Empresa", "empresa"], ["Segmento", "segmento"], ["Faturamento", "faturamento"], ["Tráfego pago", "trafego"], ["Qualificação", l => NOMES_Q[qualifica(l).nivel]], ["Pontos", l => qualifica(l).pontos], ["Status", "status"], ["Observações", "observacoes"], ["Origem", origemLead], ["Campanha", "utm_campaign"], ["Anúncio", "utm_content"], ["Palavra-chave", "utm_term"]];
+    const cols = [["Recebido em", l => new Date(l.created_at).toLocaleString("pt-BR")], ["Nome", "nome"], ["WhatsApp", "whatsapp"], ["Empresa", "empresa"], ["Segmento", "segmento"], ["Faturamento", "faturamento"], ["Tráfego pago", "trafego"], ["Qualificação", l => NOMES_Q[qualifica(l).nivel]], ["Pontos", l => qualifica(l).pontos], ["Status", "status"], ["Observações", "observacoes"], ["Página", l => nomePagina(l.pagina)], ["Origem", origemLead], ["Campanha", "utm_campaign"], ["Anúncio", "utm_content"], ["Palavra-chave", "utm_term"]];
     const val = (l, c) => typeof c === "function" ? c(l) : l[c];
     const linhas = [cols.map(c => c[0]).join(";")].concat(filtrados().map(l => cols.map(c => '"' + String(val(l, c[1]) ?? "").replace(/"/g, '""') + '"').join(";")));
     const a = document.createElement("a");
@@ -773,7 +795,7 @@
       (q.nivel === "fora" ? "<li><span>Faturamento abaixo do mínimo de R$ 30 mil por mês</span><b>fora do perfil</b></li>" : "");
     const dados = [
       ["Recebido em", new Date(l.created_at).toLocaleString("pt-BR")], ["WhatsApp", l.whatsapp], ["Empresa", l.empresa],
-      ["Segmento", l.segmento], ["Faturamento", l.faturamento], ["Tráfego pago", l.trafego], ["Origem", origemLead(l)],
+      ["Segmento", l.segmento], ["Faturamento", l.faturamento], ["Tráfego pago", l.trafego], ["Página", nomePagina(l.pagina)], ["Origem", origemLead(l)],
       ["Campanha", l.utm_campaign], ["Anúncio", l.utm_content], ["Palavra-chave", l.utm_term], ["Mídia", l.utm_medium]
     ].filter(p => p[1]);
     $("#ficha-dados").innerHTML = dados.map(p => "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>").join("");

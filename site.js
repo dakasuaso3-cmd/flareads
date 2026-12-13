@@ -353,7 +353,8 @@
      ========================================================= */
   var form = $("#form-lead");
   if (!form) return;
-  var passos = $$("[data-passo]", form);
+  // Em páginas de nicho, o segmento já vem marcado e a etapa fica de fora (data-pular).
+  var passos = $$("[data-passo]", form).filter(function (p) { return !p.hasAttribute("data-pular"); });
   var voltar = $("[data-voltar]", form);
   var contador = $("[data-contador]", form);
   var trilho = $(".trilho-form i", form);
@@ -382,6 +383,7 @@
     });
   });
   voltar.addEventListener("click", function () { irPara(Math.max(0, passoAtual - 1)); });
+  irPara(0);
 
   whats.addEventListener("input", function () {
     var d = whats.value.replace(/\D/g, "").slice(0, 11), f = d;
@@ -413,7 +415,7 @@
       irPara(passoAtual + 1); return;
     }
     if (enviando || !validaContato()) return;
-    var falta = passos.slice(0, 3).findIndex(function (p) { return !$("input:checked", p); });
+    var falta = passos.findIndex(function (p) { return $("input[type=radio]", p) && !$("input:checked", p); });
     if (falta >= 0) { irPara(falta); erroPasso.classList.add("mostra"); return; }
     enviando = true;
 
@@ -426,7 +428,8 @@
       faturamento: fd.get("faturamento"),
       trafego: fd.get("trafego")
     };
-    var msg = "Olá, Davi! Sou " + d.nome + ", da " + d.empresa + " (" + d.segmento.toLowerCase() + ").\n" +
+    var nicho = document.body.getAttribute("data-nicho");
+    var msg = (nicho ? "Vim pela página de " + nicho + " do site.\n" : "") + "Olá, Davi! Sou " + d.nome + ", da " + d.empresa + " (" + d.segmento.toLowerCase() + ").\n" +
       "Faturamento mensal: " + d.faturamento + ".\n" +
       "Tráfego pago: " + d.trafego + ".\n" +
       "Quero agendar meu diagnóstico gratuito.";
@@ -445,7 +448,7 @@
           utm_source: le("flare_utm_source"), utm_medium: le("flare_utm_medium"),
           utm_campaign: le("flare_utm_campaign"), utm_content: le("flare_utm_content"),
           utm_term: le("flare_utm_term"), gclid: le("flare_gclid"), fbclid: le("flare_fbclid"),
-          pagina: le("flare_landing"), referrer: le("flare_referrer")
+          pagina: location.origin + location.pathname, referrer: le("flare_referrer")
         }))
       }).catch(function () {});
     }
