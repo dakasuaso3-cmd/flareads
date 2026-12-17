@@ -46,7 +46,7 @@
   .cartao h2{font-size:1.05rem;letter-spacing:-.01em;max-width:none}
   .cartao .sub{font-size:.85rem;color:var(--cinza);margin:3px 0 18px}
   .grade{display:grid;gap:16px;margin-bottom:16px}
-  .g-kpi{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .g-kpi{grid-template-columns:repeat(6,minmax(0,1fr))}
   .g-2{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
   .g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .g-11{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -229,9 +229,11 @@
         </div>
       </div>
 
+      <div class="aviso erro" id="falha-relatorio" role="alert" hidden style="display:block;margin:0 0 16px"></div>
       <div class="grade g-kpi">
         <div class="cartao kpi"><span>Visitas</span><strong class="num" id="k-visitas">0</strong><small id="v-visitas">sem comparação</small></div>
         <div class="cartao kpi"><span>Pessoas diferentes</span><strong class="num" id="k-pessoas">0</strong><small id="v-pessoas">sem comparação</small></div>
+        <div class="cartao kpi"><span>Pessoas hoje</span><strong class="num" id="k-hoje">0</strong><small id="k-hoje-sub">visitas hoje</small></div>
         <div class="cartao kpi"><span>Leads</span><strong class="num" id="k-leads">0</strong><small id="v-leads">sem comparação</small></div>
         <div class="cartao kpi"><span>Conversão</span><strong class="num" id="k-conv">0%</strong><small>leads ÷ pessoas</small></div>
         <div class="cartao kpi escuro"><span>Leads quentes</span><strong class="num" id="k-quentes">0</strong><small id="k-quentes-sub">no período</small></div>
@@ -249,6 +251,12 @@
           <p class="sub">Do visitante ao cliente fechado, no período.</p>
           <div class="funil" id="funil"></div>
         </div>
+      </div>
+
+      <div class="cartao" style="margin-bottom:16px">
+        <h2>Visitas dia a dia</h2>
+        <p class="sub">Quantas pessoas diferentes visitaram o site em cada dia do período, do mais recente para o mais antigo.</p>
+        <div class="rolagem" style="max-height:360px;overflow-y:auto"><table class="tabela" id="tab-dias"><thead><tr><th>Dia</th><th class="dir">Pessoas</th><th class="dir">Visitas</th><th class="dir">Leads</th><th class="dir">Conversão</th></tr></thead><tbody></tbody></table></div>
       </div>
 
       <div class="grade g-11">
@@ -578,7 +586,13 @@
 
   async function carregaResumo() {
     const r = await sb.rpc("painel_resumo", { dias });
-    if (r.error || !r.data) return;
+    const falha = $("#falha-relatorio");
+    if (r.error || !r.data) {
+      falha.hidden = false;
+      falha.textContent = "Não foi possível carregar o relatório de visitas" + (r.error ? " (" + r.error.message + ")" : "") + ". Clique em Atualizar na aba Leads ou recarregue a página. Se continuar, avise o suporte do site.";
+      return;
+    }
+    falha.hidden = true;
     resumoDados = r.data;
     const pg = await sb.rpc("painel_paginas", { dias });
     resumoDados.paginas = pg.error ? [] : (pg.data || []);
@@ -596,6 +610,8 @@
     $("#periodo-texto").textContent = "Últimos " + dias + " dias, comparado aos " + dias + " dias anteriores.";
     $("#k-visitas").textContent = fmt(d.visitas_periodo);
     $("#k-pessoas").textContent = fmt(d.visitantes_periodo);
+    $("#k-hoje").textContent = fmt(d.visitantes_hoje);
+    $("#k-hoje-sub").textContent = fmt(d.visitas_hoje) + " visita" + (d.visitas_hoje === 1 ? "" : "s") + " hoje";
     $("#k-leads").textContent = fmt(d.leads_periodo);
     $("#k-conv").textContent = fmtPct(pct(d.leads_periodo, d.visitantes_periodo));
     variacao($("#v-visitas"), d.visitas_periodo, d.visitas_anterior);
@@ -605,6 +621,14 @@
     const quentes = quals.filter(q => q.nivel === "quente").length;
     $("#k-quentes").textContent = fmt(quentes);
     $("#k-quentes-sub").textContent = lp.length ? fmtPct(pct(quentes, lp.length)) + " dos leads" : "no período";
+
+    // Visitas dia a dia
+    const hojeStr = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+    $("#tab-dias tbody").innerHTML = d.por_dia.slice().reverse().map(x => {
+      const dt = new Date(x.dia + "T12:00:00");
+      const rot = x.dia === hojeStr ? "Hoje" : dt.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" });
+      return "<tr><td><b>" + esc(rot.charAt(0).toUpperCase() + rot.slice(1)) + "</b></td><td class='dir num'>" + fmt(x.visitantes) + "</td><td class='dir num'>" + fmt(x.visitas) + "</td><td class='dir num'>" + fmt(x.leads) + "</td><td class='dir num'>" + (x.visitantes ? fmtPct(pct(x.leads, x.visitantes)) : "–") + "</td></tr>";
+    }).join("");
 
     // Funil
     const idx = l => STATUS.indexOf(l.status);
