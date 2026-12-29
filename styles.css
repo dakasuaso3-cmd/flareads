@@ -307,6 +307,42 @@ body.travado{overflow:hidden}
 @media (max-width:960px){.diag{grid-template-columns:1fr;gap:40px}.form-diag{padding:26px 18px}}
 @media (max-width:420px){.form-diag .enviar{font-size:.94rem;padding:0 16px;gap:8px;white-space:nowrap}}
 
+/* ---------- Página de obrigado ---------- */
+.obg-hero{background:var(--abismo);color:#fff;position:relative;overflow:hidden;padding:150px 0 110px}
+.obg-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 65% at 80% 40%,rgba(30,107,219,.5),transparent 70%),radial-gradient(40% 40% at 10% 100%,rgba(212,222,116,.12),transparent 70%);pointer-events:none}
+.obg-grade{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.obg-check{width:88px;height:88px;border-radius:50%;background:var(--lima);color:var(--abismo);display:grid;place-items:center;margin-bottom:28px;box-shadow:0 0 0 12px rgba(212,222,116,.15)}
+@media (prefers-reduced-motion:no-preference){.obg-check{animation:pulsoCheck 2.4s ease-out 1}.obg-check svg path{stroke-dasharray:20;stroke-dashoffset:20;animation:traco .7s .2s var(--ease) forwards}}
+@keyframes traco{to{stroke-dashoffset:0}}
+@keyframes pulsoCheck{0%{box-shadow:0 0 0 0 rgba(212,222,116,.5)}70%{box-shadow:0 0 0 28px rgba(212,222,116,0)}100%{box-shadow:0 0 0 12px rgba(212,222,116,.15)}}
+.obg-etapa{font-size:.98rem;color:rgba(255,255,255,.75);margin-bottom:14px}
+.obg-etapa b{color:var(--lima)}
+.obg-texto h1{max-width:16ch}
+.obg-texto .lead{margin-top:20px;color:rgba(255,255,255,.8)}
+.obg-acoes{margin-top:36px}
+.obg-zap{background:#25D366;color:#fff;font-size:1.15rem;padding:22px 34px;gap:12px;box-shadow:0 18px 40px -12px rgba(37,211,102,.55)}
+.obg-zap:hover{background:#1EBE5A}
+@media (prefers-reduced-motion:no-preference){.obg-zap{animation:chamaZap 2.2s 1.2s ease-in-out 3}}
+@keyframes chamaZap{0%,100%{transform:none}50%{transform:scale(1.04)}}
+.obg-nota{margin-top:14px;font-size:.9rem;color:rgba(255,255,255,.6)}
+.obg-resumo{background:linear-gradient(180deg,#0A2552,#071C42);border:1px solid rgba(255,255,255,.12);border-radius:var(--raio-g);padding:34px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.obg-resumo h2{font-size:1.45rem;max-width:none}
+.obg-resumo-sub{color:rgba(255,255,255,.65);font-size:.92rem;margin:4px 0 22px}
+.obg-resumo dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:.95rem}
+.obg-resumo dt{color:rgba(255,255,255,.6)}
+.obg-resumo dd{font-weight:700;word-break:break-word}
+.obg-corrigir{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem;color:rgba(255,255,255,.6)}
+.obg-corrigir a{color:var(--lima)}
+.obg-passos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.obg-passos li{background:var(--nevoa);border-radius:var(--raio-m);padding:30px}
+.obg-passos li:first-child{background:var(--abismo);color:#fff}
+.obg-passos li:first-child p{color:rgba(255,255,255,.75)}
+.pino-p{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--azul);color:#fff;font-family:var(--titulo);font-weight:800;font-size:1.2rem;margin-bottom:18px}
+.obg-passos li:first-child .pino-p{background:var(--lima);color:var(--abismo)}
+.obg-passos h3{margin-bottom:8px}
+.obg-passos p{color:var(--cinza);font-size:.97rem}
+@media (max-width:960px){.obg-hero{padding:118px 0 70px}.obg-grade{grid-template-columns:1fr;gap:36px}.obg-passos{grid-template-columns:1fr}.obg-zap{width:100%;font-size:1.05rem;padding:20px}}
+
 /* ---------- Quem somos ---------- */
 .quem-somos{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
 .quem-somos figure{position:relative;margin:0}

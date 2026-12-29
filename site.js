@@ -92,12 +92,18 @@
     }
   }
 
+  /* Funções que esperam os pixels/tags carregarem (ex.: conversão na página de obrigado) */
+  var prontos = [], configurado = false;
+  function quandoPronto(fn) { configurado ? fn() : prontos.push(fn); }
+  function marcaPronto() { configurado = true; prontos.splice(0).forEach(function (fn) { try { fn(); } catch (e) {} }); }
+
+  if (!temBanco) marcaPronto();
   if (temBanco) {
     fetch(CFG.supabaseUrl + "/rest/v1/site_settings?id=eq.1&select=*", {
       headers: { apikey: CFG.supabaseKey }
     }).then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) { ajustes = rows[0] || {}; instalaTags(ajustes); })
-      .catch(function () {});
+      .then(function (rows) { ajustes = rows[0] || {}; instalaTags(ajustes); marcaPronto(); })
+      .catch(function () { marcaPronto(); });
   }
 
   /* Registro de visita (alimenta o contador do painel) */
@@ -349,6 +355,65 @@
   }
 
   /* =========================================================
+     6b. Página de obrigado: resumo, WhatsApp com os dados e conversão
+     ========================================================= */
+  if (document.body.getAttribute("data-pagina") === "obrigado") {
+    var lead = null;
+    try { lead = JSON.parse(le("flare_lead") || "null"); } catch (e) { lead = null; }
+    var zaps = [$("#obg-zap"), $("#obg-zap-2")];
+    var linkZap = function (msg) { return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg); };
+
+    if (lead && lead.nome) {
+      var primeiro = String(lead.nome).trim().split(/\s+/)[0];
+      $("#obg-titulo").textContent = "Recebemos seus dados, " + primeiro + "!";
+      var linhas = [
+        ["Nome", lead.nome], ["Empresa", lead.empresa], ["Segmento", lead.segmento],
+        ["Faturamento mensal", lead.faturamento], ["Tráfego pago", lead.trafego],
+        ["Como conheceu", lead.como_conheceu], ["Instagram", lead.instagram ? "@" + lead.instagram : ""],
+        ["WhatsApp", lead.whatsapp], ["E-mail", lead.email]
+      ].filter(function (p) { return p[1]; });
+      var dl = $("#obg-dados");
+      linhas.forEach(function (p) {
+        var dt = document.createElement("dt"); dt.textContent = p[0];
+        var dd = document.createElement("dd"); dd.textContent = p[1];
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+      $("#obg-resumo").hidden = false;
+      var voltar = $(".obg-corrigir a");
+      if (voltar && lead.pagina) voltar.href = lead.pagina + "#diagnostico";
+
+      var msg = (lead.nicho ? "Vim pela página de " + lead.nicho + " do site.\n" : "") +
+        "Olá! Acabei de preencher o formulário de diagnóstico gratuito no site da FlareAds e quero falar com o especialista.\n\n" +
+        "Nome: " + lead.nome + "\n" +
+        "Empresa: " + lead.empresa + "\n" +
+        "Segmento: " + lead.segmento + "\n" +
+        "Faturamento mensal: " + lead.faturamento + "\n" +
+        "Já investiu em tráfego pago: " + lead.trafego + "\n" +
+        "Como conheceu a FlareAds: " + lead.como_conheceu + "\n" +
+        (lead.instagram ? "Instagram: @" + lead.instagram + "\n" : "") +
+        "WhatsApp: " + lead.whatsapp + "\n" +
+        "E-mail: " + lead.email;
+      zaps.forEach(function (z) { if (z) z.href = linkZap(msg); });
+
+      // Conversão de lead: dispara uma única vez por envio, quando os pixels estiverem carregados
+      var chave = "flare_conv_" + lead.id;
+      if (!le(chave)) {
+        guarda(chave, "1");
+        quandoPronto(function () {
+          evento("lead_enviado", { segmento: lead.segmento, faturamento: lead.faturamento, pagina_origem: lead.nicho || "principal",
+            capi: { ph: lead.whatsapp, fn: lead.nome, em: lead.email, segmento: lead.segmento } });
+        });
+      }
+    } else {
+      // Acesso direto, sem formulário: mensagem genérica
+      $("#obg-titulo").textContent = "Que bom ter você por aqui!";
+      var etapa = $(".obg-etapa"); if (etapa) etapa.hidden = true;
+      $("#obg-sub").textContent = "Fale com o especialista da FlareAds no WhatsApp para agendar o seu diagnóstico gratuito.";
+      zaps.forEach(function (z) { if (z) z.href = linkZap("Olá! Vim pelo site da FlareAds e quero agendar meu diagnóstico gratuito."); });
+    }
+  }
+
+  /* =========================================================
      7. Formulário de diagnóstico (tela única), que termina no WhatsApp
      ========================================================= */
   var form = $("#form-lead");
@@ -400,6 +465,14 @@
   });
 
   var enviando = false;
+  // Se a pessoa voltar da página de obrigado, o botão volta ao normal
+  window.addEventListener("pageshow", function () {
+    enviando = false;
+    var b = $("button[type=submit]", form);
+    if (b && b.disabled) { b.disabled = false; b.innerHTML = b.getAttribute("data-texto") || b.innerHTML; }
+  });
+  var botaoEnviar = $("button[type=submit]", form);
+  if (botaoEnviar) botaoEnviar.setAttribute("data-texto", botaoEnviar.innerHTML);
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (enviando || !valida()) return;
@@ -419,18 +492,17 @@
       trafego: val("trafego")
     };
     var nicho = document.body.getAttribute("data-nicho");
-    var msg = (nicho ? "Vim pela página de " + nicho + " do site.\n" : "") +
-      "Olá, Davi! Sou " + d.nome + ", da " + d.empresa + " (" + d.segmento.toLowerCase() + ").\n" +
-      (d.instagram ? "Instagram: @" + d.instagram + "\n" : "") +
-      "Faturamento mensal: " + d.faturamento + ".\n" +
-      "Tráfego pago: " + d.trafego + ".\n" +
-      "Quero agendar meu diagnóstico gratuito.";
-    var link = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
-    $("#link-zap-ok").href = link;
+    var slug = location.pathname.replace(/^\/|\.html$/g, "") || "inicio";
+    var lead = Object.assign({ id: novoId(), nicho: nicho || "", pagina: location.origin + location.pathname, enviado_em: Date.now() }, d);
+    guarda("flare_lead", JSON.stringify(lead));
+    evento("form_enviado", { segmento: d.segmento, faturamento: d.faturamento, pagina: slug });
 
-    // Abre o WhatsApp ainda dentro do clique, para o navegador não bloquear.
-    var janela = window.open(link, "_blank");
-    if (janela) { try { janela.opener = null; } catch (err) {} }
+    var botao = $("button[type=submit]", form);
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+    var destino = "/obrigado" + (slug !== "inicio" && slug !== "index" ? "?pagina=" + encodeURIComponent(slug) : "");
+    var foi = false;
+    var segue = function () { if (!foi) { foi = true; location.href = destino; } };
 
     if (temBanco) {
       fetch(CFG.supabaseUrl + "/rest/v1/leads", {
@@ -440,15 +512,12 @@
           utm_source: le("flare_utm_source"), utm_medium: le("flare_utm_medium"),
           utm_campaign: le("flare_utm_campaign"), utm_content: le("flare_utm_content"),
           utm_term: le("flare_utm_term"), gclid: le("flare_gclid"), fbclid: le("flare_fbclid"),
-          pagina: location.origin + location.pathname, referrer: le("flare_referrer")
+          pagina: lead.pagina, referrer: le("flare_referrer")
         }))
-      }).catch(function () {});
+      }).then(segue, segue);
+      setTimeout(segue, 3500); // se a rede demorar, segue mesmo assim (o envio continua em segundo plano)
+    } else {
+      segue();
     }
-
-    evento("lead_enviado", { segmento: d.segmento, faturamento: d.faturamento, capi: { ph: d.whatsapp, fn: d.nome, em: d.email, segmento: d.segmento } });
-    $(".form-corpo", form).hidden = true;
-    $(".form-ok", form).hidden = false;
-    form.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "center" });
-    if (!janela) setTimeout(function () { location.href = link; }, 900);
   });
 })();

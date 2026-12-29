@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /obrigado
 
 Sitemap: https://flareads.com.br/sitemap.xml

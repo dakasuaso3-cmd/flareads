@@ -461,7 +461,7 @@
   }
   const selo = q => '<span class="qual q-' + q.nivel + '">' + NOMES_Q[q.nivel] + '</span><span class="pontos num">' + q.pontos + '</span>';
 
-  const NOMES_PAG = { "/": "Página inicial", "/pizzaria": "Pizzaria", "/sushi": "Restaurante japonês", "/pilates": "Fisioterapia e pilates", "/privacidade": "Privacidade" };
+  const NOMES_PAG = { "/": "Página inicial", "/pizzaria": "Pizzaria", "/sushi": "Restaurante japonês", "/pilates": "Fisioterapia e pilates", "/obrigado": "Página de obrigado (lead enviado)", "/privacidade": "Privacidade" };
   function caminho(p) { if (!p) return "/"; try { p = new URL(p, location.origin).pathname; } catch (e) {} p = p.replace(/\.html$/, "").replace(/\/index$/, "/"); return p || "/"; }
   const nomePagina = p => NOMES_PAG[caminho(p)] || caminho(p);
 
@@ -787,7 +787,7 @@
   const FATURAMENTO = Object.keys(P_FAT);
   const FILTROS = [["#filtro-segmento", SEGMENTOS, "segmento"], ["#filtro-conheceu", CONHECEU, "como_conheceu"], ["#filtro-trafego", TRAFEGO, "trafego"], ["#filtro-fat", FATURAMENTO, "faturamento"]];
   FILTROS.forEach(([sel, opcoes]) => opcoes.forEach(o => $(sel).add(new Option(o))));
-  Object.keys(NOMES_PAG).filter(p => p !== "/privacidade").forEach(p => $("#filtro-pagina").add(new Option(NOMES_PAG[p], p)));
+  Object.keys(NOMES_PAG).filter(p => p !== "/privacidade" && p !== "/obrigado").forEach(p => $("#filtro-pagina").add(new Option(NOMES_PAG[p], p)));
 
   function filtrados() {
     const q = $("#busca").value.trim().toLowerCase(), st = $("#filtro-status").value, fq = $("#filtro-qual").value, fp = $("#filtro-pagina").value;
